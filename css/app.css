@@ -2546,15 +2546,19 @@
 .cert-validity-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 0.45rem;
-  padding: 0.42rem 1.05rem;
+  padding: 0.44rem 1.05rem;
   border-radius: var(--radius-full);
   background: linear-gradient(95deg, #eb1000 0%, #d91670 50%, #7c3aed 100%);
   color: #ffffff;
   font-family: var(--font-sub);
   font-size: 0.78rem;
   font-weight: var(--fw-bold);
+  line-height: 1.35;
   letter-spacing: 0.01em;
+  max-width: 100%;
   box-shadow: 0 10px 24px -6px rgba(124, 58, 237, 0.45);
 }
 .cert-validity-dot {
@@ -2795,7 +2799,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  max-height: 270px;
+  max-height: 295px;
   overflow-y: auto;
   padding-right: 0.45rem;
   margin-bottom: 1.15rem;
@@ -2999,6 +3003,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+.activity-demo-panel .video-frame {
+  border-radius: 14px;
+  background: #0f172a;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.22);
+}
+.activity-demo-panel .video-frame video {
+  object-fit: contain;
+  background: #0f172a;
 }
 .demo-caption-box {
   background: #ffffff;
@@ -3286,9 +3299,25 @@
 .cert-sheet-body {
   font-size: 0.88rem;
   color: var(--color-text-secondary);
-  max-width: 480px;
-  margin: 0 auto 1.25rem;
+  max-width: 520px;
+  margin: 0 auto 1rem;
   line-height: 1.55;
+}
+.cert-sheet-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+.cert-done-chip {
+  font-size: 0.74rem;
+  font-weight: var(--fw-bold);
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.09);
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  padding: 0.24rem 0.72rem;
+  border-radius: var(--radius-full);
 }
 .cert-sheet-footer {
   display: flex;
@@ -3388,6 +3417,10 @@
   .activity-tutorial-btn {
     width: 100%;
     justify-content: center;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
   }
   .activity-submit-controls {
     flex-direction: column;

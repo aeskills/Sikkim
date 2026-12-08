@@ -43,7 +43,7 @@ function qrImage(qr, cls = '') {
     class: cls,
     width: 240,
     height: 240,
-    decoding: 'async',
+    decoding: 'sync',
     loading: 'eager',
   });
   img.addEventListener('error', () => {

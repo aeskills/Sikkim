@@ -7,7 +7,7 @@
  * ============================================================================
  */
 
-const CACHE_NAME = 'edu-portal-shell-v1.1.0';
+const CACHE_NAME = 'edu-portal-shell-v1.2.0';
 
 const PRECACHE_ASSETS = [
   './',
@@ -48,6 +48,9 @@ function isExcludedFromCache(url) {
   const u = url.toLowerCase();
   return (
     u.includes('/data/') ||
+    u.includes('.mp4') ||
+    u.includes('.webm') ||
+    u.includes('.pdf') ||
     u.includes('students.json') ||
     u.includes('schools.json') ||
     u.includes('action=getcredentials') ||

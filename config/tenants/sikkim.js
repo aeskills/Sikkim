@@ -126,17 +126,18 @@ export default {
         'Explore curated creative challenges, weekly design projects and digital storytelling portals for students across Sikkim.',
     },
 
-    /* Interactive 3-activity certificate studio + AIM portal capsule (editable once PDF details arrive) */
+    /* Interactive 3-activity DCAIS certificate studio + AIM portal capsule (from Sikkim PDF) */
     activityStudio: {
       enabled: true,
       titlePrefix: 'Earn Your ',
-      titleAccent: 'Creativity Certificate',
+      titleAccent: 'DCAIS Certificate',
       subtitle:
-        'Hello, young creators of Sikkim! Complete all three Adobe Express activities, add each creation link in its activity box, and submit to download your certificate.',
-      validityLabel: 'Valid: Dates Coming Soon',
-      certificateKicker: 'CERTIFICATE OF COMPLETION',
+        'Hello, young creators of Sikkim! Sikkim is full of stories: our rivers, forests, farms, towns and people. Complete all three Adobe Express activities, add each creation link in its activity box, and submit to download your certificate.',
+      validityLabel: 'Sikkim DCAIS Challenge • Complete All 3 Activities',
+      certificateKicker: 'DCAIS CERTIFICATE OF COMPLETION',
+      certificateTitle: 'DCAIS Certificate',
       certificateSummary:
-        'For successfully completing all three Sikkim X Adobe Express for Education creative activities.',
+        'For successfully completing all three Sikkim X Adobe Express for Education creative activities: Make a Comic Strip, Generate an Image of Sikkim, and Animate a Character.',
       certificateButtonLabel: 'Get Certificate',
 
       studentDetails: {
@@ -156,34 +157,54 @@ export default {
           title: 'Activity 1: Make a Comic Strip',
           skills: ['Creative thinking', 'Storytelling', 'Visual communication', 'Digital design'],
           description:
-            'Imagine you are a comic book author! Think of a short story set in Sikkim and create your own characters. Then type your story into the Adobe Express Comic Maker. Add fun dialogues and bright pictures to bring it to life.',
+            'Imagine you are a comic book author! Think of a short story set in Sikkim and create your own characters. Then type your story into the Adobe Express Comic Strip maker. Add fun dialogues and bright pictures to bring it to life.',
           ideasHeading: 'Story ideas from Sikkim (pick one or write your own):',
           ideas: [
             {
-              title: 'The Red Panda Rescue',
-              text: 'Two friends near Singba Rhododendron Sanctuary spot a shy red panda looking for bamboo shoots and team up with forest rangers to protect its trail.',
+              title: 'The red panda trees',
+              text: 'On a school nature walk at Fambong Lho Wildlife Sanctuary near Gangtok, two friends learn from a forest guard that red pandas live high up in the old trees there. Back at school, they make a poster asking visitors to keep quiet so the shy animals are not disturbed.',
             },
             {
-              title: 'Clean Mountain Stream Challenge',
-              text: 'A student in Gangtok notices plastic wrappers along a hillside stream after a festival and organises classmates to clean it up and design eco-posters.',
+              title: 'No bottles in Lachen',
+              text: 'A girl in Lachen sees a visitor carrying plastic bottles towards Gurudongmar Lake. She and her class show visitors the bamboo bottles sold in their village, and soon every car arrives plastic-free.',
             },
             {
-              title: 'Losoong Festival Story',
-              text: 'A young artist in Namchi visits her grandmother to learn how colourful masks and prayer flags are made for Losoong, sharing the celebration with her class.',
+              title: 'My tree friend',
+              text: 'A boy in Namchi wants to protect the big old tree near his home. His family helps him make the tree his "mit", or friend, under Sikkim’s tree friendship rules, so it can never be cut down. He visits his tree friend every Sunday.',
+            },
+            {
+              title: 'The vegetable van',
+              text: 'Every Sunday, Bina’s family drives organic vegetables from their farm in Pakyong to Lal Bazaar in Gangtok. One morning the van gets a flat tyre, and the children of the colony help carry the crates so the stall opens on time.',
+            },
+            {
+              title: 'Annual Day practice',
+              text: 'A shy boy in Rangpo is chosen to perform a folk dance at his school’s Annual Day. He is scared to dance on stage, but his friends help him practise every evening.',
+            },
+            {
+              title: 'The rhododendron valley',
+              text: 'Two cousins visit Yumthang Valley in April and find whole hillsides covered in red, pink and purple flowers. A forest guard tells them these are rhododendrons, Sikkim’s state tree, and that the Shingba Rhododendron Sanctuary protects more than 20 kinds of them.',
+            },
+            {
+              title: 'Harvest maths',
+              text: 'A girl in Dzongu helps her family during the large cardamom harvest. She learns how the pods are picked from under the shady alder trees and dried in a bhatti, a kiln heated by a wood fire, and she keeps count of how many kilograms they pick each day.',
+            },
+            {
+              title: 'Map from the sky',
+              text: 'Three school friends ride the Gangtok ropeway and look down at the roads, roofs and markets of their town. Back in class, they draw a map of Gangtok from what they saw and mark their favourite places on it.',
             },
           ],
           ctaLabel: 'Make Your Comic Strip on Adobe Express',
-          ctaUrl: 'https://new.express.adobe.com/',
+          ctaUrl: 'https://express.adobe.com/comic-strip?source=bts-task-row',
           tutorialButtonLabel: 'Watch Video Tutorial',
-          tutorialVideoUrl: '',
+          tutorialVideoUrl: 'https://youtu.be/yo18LrVT1jk',
           demo: {
             type: 'image',
             badge: '✨ Demo Creation',
-            src: 'assets/tenants/sikkim/demo-comic-strip.svg',
-            alt: 'The Himalayan Book Express — Sikkim demo comic strip',
+            src: 'assets/tenants/sikkim/Comic%20Strip.jpeg',
+            alt: 'Sky-High Mapmakers — Gangtok ropeway demo comic strip',
             captionLabel: 'Prompt used for this demo: ',
             caption:
-              'Two friends in a Sikkim mountain village build a book backpack to share storybooks across the Teesta bridge with schools in the hills.',
+              'Map from the sky: Three school friends ride the Gangtok ropeway and look down at the roads, roofs and markets of their town. Back in class, they draw a map of Gangtok from what they saw and mark their favourite places on it.',
           },
           submitEmoji: '🎨',
           submitLabel: 'Paste Your Activity 1: Comic Strip Adobe Express Link',
@@ -195,36 +216,56 @@ export default {
           title: 'Activity 2: Generate an Image of Sikkim',
           skills: ['Imagination', 'Prompt writing', 'Observation', 'Visual design'],
           description:
-            'Think of a place, festival or moment in Sikkim that you love. Go to the Adobe Express homepage and click Generate Image. Describe your picture in words: who or what is in it, where it is, and what style you want. Not happy with the result? Add more details and try again!',
+            'Think of a place, festival or moment in Sikkim that you love. Go to the Adobe Express homepage and click Generate image. Describe your picture in words: who or what is in it, where it is, and what style you want. Not happy with the result? Add more details and try again!',
           ideasHeading: 'Prompt ideas from Sikkim (pick one or write your own):',
           ideas: [
             {
-              title: 'MG Marg, Gangtok',
-              text: 'A colourful evening walk along MG Marg in Gangtok with glowing street lamps, blooming rhododendrons, and snow-capped Mt. Kanchenjunga in the distance, watercolour style.',
+              title: 'MG Marg',
+              text: 'MG Marg in Gangtok in the evening, a clean car-free street lined with shops, Victorian-style street lamps glowing and families sitting on the benches down the middle, watercolour style.',
             },
             {
-              title: 'Tsomgo Lake & Prayer Flags',
-              text: 'Crystal-clear Tsomgo Lake surrounded by misty Himalayan peaks and colourful fluttering prayer flags in golden morning sunlight, bright and realistic.',
+              title: 'Classroom with a view',
+              text: 'A bright classroom in Pelling with students working on a science project, and the snowy Khangchendzonga range visible through the big window on a clear morning, bright and realistic.',
             },
             {
-              title: 'Temi Tea Gardens',
-              text: 'Rolling emerald terraces of Temi Tea Garden in Namchi with soft morning clouds, blooming red rhododendrons, and warm cottages in the valley, storybook illustration style.',
+              title: 'The vegetable van',
+              text: 'A small van parked at Lal Bazaar in Gangtok on a Sunday morning, children helping a family carry crates of fresh cabbages, beans and peas, cartoon style.',
+            },
+            {
+              title: 'Noble orchid',
+              text: 'A close-up of noble orchids, Sikkim’s state flower, with white petals turning pink and purple at the tips, growing on a mossy tree branch, raindrops on the leaves, detailed and realistic.',
+            },
+            {
+              title: 'School kitchen garden',
+              text: 'Students tending their school’s organic kitchen garden on a terraced hillside, watering vegetable beds next to a compost pit, mist on the hills, oil painting style.',
+            },
+            {
+              title: 'Temi Tea Garden',
+              text: 'Students on a field trip walking between rows of bright green tea bushes at Temi Tea Garden in November, a guide showing them fresh tea leaves, pink cherry blossom trees along the path, soft warm colours.',
+            },
+            {
+              title: 'Red panda',
+              text: 'A fluffy red panda resting on a mossy oak branch in a misty Himalayan forest, bamboo and rhododendron leaves around it, calm and peaceful, 3D cartoon style.',
+            },
+            {
+              title: 'Organic harvest',
+              text: 'A wooden table with baskets of Sikkim’s organic crops: fresh ginger, turmeric, buckwheat, large cardamom pods and Sikkim mandarin oranges, top view, bright and realistic.',
             },
           ],
           ctaLabel: 'Generate Your Image on Adobe Express',
-          ctaUrl: 'https://new.express.adobe.com/',
+          ctaUrl: 'https://express.adobe.com/',
           demo: {
             type: 'collage',
             badge: '🖼️ 4-Image Demo Collage',
             images: [
-              { src: 'assets/tenants/sikkim/demo-collage-1.svg', alt: 'Mt. Kanchenjunga sunrise over Sikkim' },
-              { src: 'assets/tenants/sikkim/demo-collage-2.svg', alt: 'Tsomgo Lake and Himalayan prayer flags' },
-              { src: 'assets/tenants/sikkim/demo-collage-3.svg', alt: 'Temi Tea Garden terraces and rhododendrons' },
-              { src: 'assets/tenants/sikkim/demo-collage-4.svg', alt: 'MG Marg Gangtok glowing evening promenade' },
+              { src: 'assets/tenants/sikkim/GenImg1.jpeg', alt: 'MG Marg in Gangtok — watercolour demo image 1' },
+              { src: 'assets/tenants/sikkim/GenImg2.jpeg', alt: 'MG Marg in Gangtok — watercolour demo image 2' },
+              { src: 'assets/tenants/sikkim/GenImg3.jpeg', alt: 'MG Marg in Gangtok — watercolour demo image 3' },
+              { src: 'assets/tenants/sikkim/GenImg4.jpeg', alt: 'MG Marg in Gangtok — watercolour demo image 4' },
             ],
             captionLabel: 'Prompt used for this demo: ',
             caption:
-              'Sunrise over snow-capped Mt. Kanchenjunga, Tsomgo Lake prayer flags, emerald Temi tea hills, and warm evening lights of MG Marg in Sikkim.',
+              'MG Marg: MG Marg in Gangtok in the evening, a clean car-free street lined with shops, Victorian-style street lamps glowing and families sitting on the benches down the middle, watercolour style.',
           },
           submitEmoji: '🖼️',
           submitLabel: 'Paste Your Activity 2: Generated Image Adobe Express Link',
@@ -240,27 +281,48 @@ export default {
           ideasHeading: 'Script ideas from Sikkim (pick one or write your own):',
           ideas: [
             {
-              title: 'Protecting Sikkim’s Red Pandas',
-              text: '“Namaste! I am Tenzin from Gangtok. Our Himalayan forests are home to rare red pandas and orchids. Let’s keep our mountain trails plastic-free so wildlife can thrive!”',
+              title: 'Our shy red panda',
+              text: '“Khamri! I am Pema from Gangtok. The red panda is the state animal of Sikkim. It is about the size of a big cat, loves bamboo leaves, and is very, very shy. It lives in the trees of our cool mountain forests, often in the hollows of old oak trees. Please don’t cut trees or make loud noise in the forest, so the red panda can stay safe!”',
             },
             {
-              title: 'Organic Sikkim Pride',
-              text: '“Hello friends! I am Pemba from Namchi. Sikkim is proud to be an organic state where farmers grow cardamom, ginger, and tea naturally to keep our hills green and healthy!”',
+              title: 'My tree friend',
+              text: '“Hello friends! I am Rohan from Namchi. Near my home there is a big old tree, and it is my mit, my tree friend! In Sikkim, anyone can make a tree their friend, brother or sister under the state’s tree friendship rules. Once a tree is protected this way, nobody is allowed to cut it down. Find a tree you love and look after it!”',
             },
             {
-              title: 'Save Our Himalayan Rivers',
-              text: '“Hi everyone! Our sparkling rivers begin as pure mountain snow. Saving water and planting native trees helps keep Sikkim’s valleys fresh for future generations!”',
+              title: 'The vegetable van',
+              text: '“Namaste! I am Bina, and my family grows vegetables on our farm in Pakyong. Every Sunday we take them to Lal Bazaar in Gangtok. Our cabbages, beans and peas are grown without chemical fertilisers, just like all farms in Sikkim. Next time you visit the market, come and say hello!”',
+            },
+            {
+              title: 'My trip to Khangchendzonga National Park',
+              text: '“Hello! I am Sneha. Last spring I visited Yuksom, the starting point for treks into Khangchendzonga National Park. The park is named after Mount Khangchendzonga, the highest mountain in India and the third highest in the world, at 8,586 metres! In 2016, the park became India’s first mixed World Heritage Site, for both its nature and its culture. If you visit, stay on the trail and take only photographs!”',
+            },
+            {
+              title: 'Plastic-free Lachen',
+              text: '“Hi! I am Tenzing from Lachen. Our village is the gateway to Gurudongmar Lake, one of the highest lakes in India. To keep it clean, nobody can bring plastic water bottles into Lachen. We use bamboo bottles made by local artisans instead! Did you know Sikkim was the first state in India to ban plastic bags, way back in 1998? Please say no to plastic!”',
+            },
+            {
+              title: 'Cardamom season',
+              text: '“Hello! I am Dawa, and I help my family grow large cardamom on our farm in Dzongu. The plants grow in the cool shade of alder trees. From August onwards, we pick the pods and dry them in a bhatti, a kiln heated by a wood fire. Sikkim is India’s first fully organic state, so we use no chemical fertilisers or pesticides. Next time you taste cardamom, think of where it came from!”',
+            },
+            {
+              title: 'My street, MG Marg',
+              text: '“Tashi Delek! I am Yangchen, and I live in Gangtok. In 2008, our MG Marg became the first place in India to be declared a spit-free, litter-free and smoke-free zone. No cars are allowed, so families can walk, shop and sit on the benches in peace. Please help keep our town clean. Use the dustbins!”',
+            },
+            {
+              title: 'Welcome to my town',
+              text: '“Hello! My name is ___ and I live in ___. In my town we have ___. My favourite thing to do here is ___ because ___. Come and visit Sikkim!”',
             },
           ],
           ctaLabel: 'Animate Your Character on Adobe Express',
-          ctaUrl: 'https://new.express.adobe.com/',
+          ctaUrl: 'https://express.adobe.com/home/tools/animate-from-audio?playlist=playlist%2Fexpress%2Fguided-activities&colorScheme=light',
           demo: {
             type: 'video',
             badge: '🎬 Demo Video',
-            videoUrl: '',
-            poster: 'assets/tenants/sikkim/demo-animate-character.svg',
+            videoUrl: 'assets/tenants/sikkim/Animate%20a%20Charactor.mp4',
+            poster: '',
             captionLabel: 'Script used for this demo: ',
-            caption: 'Protecting Sikkim’s Himalayan forests and red pandas (script 1).',
+            caption:
+              '“Hello friends! Today I want to tell you about Sikkim, a small and beautiful state in the mountains of India. Sikkim was the first state in India where every farm became organic, so farmers grow food without chemicals. Its state animal is the red panda, a shy, fluffy animal that lives high up in the trees. The people of Sikkim work hard to keep their towns clean and green. Let’s learn from Sikkim and take care of nature too!”',
           },
           submitEmoji: '🎬',
           submitLabel: 'Paste Your Activity 3: Animated Character Adobe Express Link',

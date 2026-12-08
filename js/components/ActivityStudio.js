@@ -48,6 +48,142 @@ function openImageLightbox(src, title, caption) {
   });
 }
 
+function downloadCertificatePng({ name, school, classText, issuedDate, certId, studioCfg, brandName }) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1600;
+  canvas.height = 1130;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return false;
+
+  // Soft parchment/aurora background
+  const bg = ctx.createLinearGradient(0, 0, 1600, 1130);
+  bg.addColorStop(0, '#fffaf5');
+  bg.addColorStop(0.5, '#fcf8ff');
+  bg.addColorStop(1, '#f0f9ff');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1600, 1130);
+
+  // Outer gradient border
+  const borderGrad = ctx.createLinearGradient(0, 0, 1600, 1130);
+  borderGrad.addColorStop(0, '#eb1000');
+  borderGrad.addColorStop(0.5, '#d91670');
+  borderGrad.addColorStop(1, '#7c3aed');
+  ctx.strokeStyle = borderGrad;
+  ctx.lineWidth = 18;
+  ctx.strokeRect(36, 36, 1528, 1058);
+
+  // Inner white sheet + dashed accent border
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(68, 68, 1464, 994);
+  ctx.strokeStyle = 'rgba(124, 58, 237, 0.35)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([12, 8]);
+  ctx.strokeRect(86, 86, 1428, 958);
+  ctx.setLineDash([]);
+
+  // Top gradient ribbon
+  ctx.fillStyle = borderGrad;
+  ctx.fillRect(86, 86, 1428, 14);
+
+  // Brand header
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '800 32px "Space Grotesk", "Inter", sans-serif';
+  ctx.fillText(brandName || 'Sikkim X Adobe Express for Education', 800, 195);
+
+  // Kicker pill
+  ctx.fillStyle = '#7c3aed';
+  ctx.font = '700 22px "JetBrains Mono", monospace';
+  ctx.fillText(studioCfg.certificateKicker || 'DCAIS CERTIFICATE OF COMPLETION', 800, 255);
+
+  // Divider accent
+  ctx.fillStyle = borderGrad;
+  ctx.fillRect(650, 282, 300, 5);
+
+  // Presented to
+  ctx.fillStyle = '#64748b';
+  ctx.font = '500 26px "Inter", sans-serif';
+  ctx.fillText('This certificate is proudly presented to', 800, 365);
+
+  // Student Name
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '800 72px "Space Grotesk", "Inter", sans-serif';
+  ctx.fillText(name, 800, 468, 1300);
+
+  // School & Grade
+  ctx.fillStyle = '#4f46e5';
+  ctx.font = '700 30px "Plus Jakarta Sans", "Inter", sans-serif';
+  ctx.fillText([school, classText].filter(Boolean).join('  •  '), 800, 535, 1300);
+
+  // Summary wrapped nicely
+  ctx.fillStyle = '#334155';
+  ctx.font = '500 25px "Inter", sans-serif';
+  const summary = studioCfg.certificateSummary
+    || 'For successfully completing all three Sikkim X Adobe Express for Education creative activities.';
+  const words = summary.split(/\s+/);
+  const lines = [];
+  let current = '';
+  for (const w of words) {
+    const test = current ? `${current} ${w}` : w;
+    if (ctx.measureText(test).width > 1100) {
+      lines.push(current);
+      current = w;
+    } else {
+      current = test;
+    }
+  }
+  if (current) lines.push(current);
+  lines.slice(0, 4).forEach((ln, idx) => {
+    ctx.fillText(ln, 800, 625 + idx * 40);
+  });
+
+  // 3 Completed Activities badges
+  const badges = ['✓ Make a Comic Strip', '✓ Generate an Image of Sikkim', '✓ Animate a Character'];
+  const badgeY = 815;
+  ctx.font = '700 20px "Inter", sans-serif';
+  const positions = [395, 800, 1205];
+  badges.forEach((label, idx) => {
+    const cx = positions[idx];
+    const w = 360;
+    const x = cx - w / 2;
+    ctx.fillStyle = '#f5f3ff';
+    ctx.strokeStyle = 'rgba(124, 58, 237, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, badgeY - 28, w, 52, 26);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#4f46e5';
+    ctx.fillText(label, cx, badgeY + 5);
+  });
+
+  // Footer divider + metadata
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(150, 915);
+  ctx.lineTo(1450, 915);
+  ctx.stroke();
+
+  ctx.font = '600 20px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#64748b';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Issued: ${issuedDate}`, 160, 968);
+  ctx.textAlign = 'center';
+  ctx.fillText(studioCfg.certificateTitle || 'DCAIS Certificate', 800, 968);
+  ctx.textAlign = 'right';
+  ctx.fillText(`ID: ${certId}`, 1440, 968);
+
+  const safeSlug = name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'Student';
+  const a = document.createElement('a');
+  a.download = `Sikkim-DCAIS-Certificate-${safeSlug}.png`;
+  a.href = canvas.toDataURL('image/png');
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  return true;
+}
+
 function openCertificatePreview({ name, school, grade, section, studioCfg, brandName }) {
   const today = new Date().toLocaleDateString('en-IN', {
     day: 'numeric',
@@ -55,9 +191,10 @@ function openCertificatePreview({ name, school, grade, section, studioCfg, brand
     year: 'numeric',
   });
   const classText = [grade, section ? `Section ${section}` : ''].filter(Boolean).join(' • ');
+  const certId = `SKM-DCAIS-${String(Date.now()).slice(-6)}`;
 
   openModal({
-    title: 'Completion Certificate Preview',
+    title: 'DCAIS Certificate Ready',
     badge: '🏆 Congratulations!',
     size: 'lg',
     className: 'modal-certificate',
@@ -65,25 +202,46 @@ function openCertificatePreview({ name, school, grade, section, studioCfg, brand
       h('div', { class: 'cert-sheet' },
         h('div', { class: 'cert-sheet-border' },
           h('p', { class: 'cert-sheet-brand' }, ...withX(brandName)),
-          h('span', { class: 'cert-sheet-kicker' }, studioCfg.certificateKicker || 'CERTIFICATE OF COMPLETION'),
+          h('span', { class: 'cert-sheet-kicker' }, studioCfg.certificateKicker || 'DCAIS CERTIFICATE OF COMPLETION'),
           h('p', { class: 'cert-sheet-present' }, 'This certificate is proudly presented to'),
           h('h3', { class: 'cert-sheet-name' }, name),
           h('p', { class: 'cert-sheet-school' }, [school, classText].filter(Boolean).join(' — ')),
           h('p', { class: 'cert-sheet-body' },
             studioCfg.certificateSummary
             || 'For successfully completing all three creative activities on Adobe Express for Education.'),
+          h('div', { class: 'cert-sheet-badges' },
+            h('span', { class: 'cert-done-chip' }, '✓ Make a Comic Strip'),
+            h('span', { class: 'cert-done-chip' }, '✓ Generate an Image of Sikkim'),
+            h('span', { class: 'cert-done-chip' }, '✓ Animate a Character')),
           h('div', { class: 'cert-sheet-footer' },
             h('span', null, `Issued: ${today}`),
-            h('span', null, studioCfg.titleAccent || 'Digital Creativity Certificate')))),
+            h('span', null, studioCfg.certificateTitle || studioCfg.titleAccent || 'DCAIS Certificate'),
+            h('span', null, `ID: ${certId}`)))),
       h('div', { class: 'cert-preview-actions' },
         h('button', {
           type: 'button',
-          class: 'btn btn-primary btn-pill',
+          class: 'btn btn-pill btn-get-certificate',
+          onClick: () => {
+            const ok = downloadCertificatePng({
+              name,
+              school,
+              classText,
+              issuedDate: today,
+              certId,
+              studioCfg,
+              brandName,
+            });
+            if (ok) toast('DCAIS Certificate downloaded!', { type: 'success' });
+          },
+        }, icon('trophy', { size: 16 }), 'Download Certificate (PNG)'),
+        h('button', {
+          type: 'button',
+          class: 'btn btn-secondary btn-pill',
           onClick: () => window.print(),
         }, 'Print / Save PDF'),
         h('button', {
           type: 'button',
-          class: 'btn btn-secondary btn-pill',
+          class: 'btn btn-ghost btn-pill',
           onClick: () => modalApi.close('done'),
         }, 'Close'))),
   });
@@ -243,7 +401,7 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
           'aria-label': `Enlarge ${item.alt || `demo image ${idx + 1}`}`,
           onClick: () => openImageLightbox(item.src, item.alt || act.title, demo.caption),
         },
-        h('img', { src: item.src, alt: item.alt || `Demo ${idx + 1}`, loading: 'eager', decoding: 'async' }),
+        h('img', { src: item.src, alt: item.alt || `Demo ${idx + 1}`, loading: 'eager', decoding: 'sync' }),
         h('span', { class: 'demo-tile-zoom', 'aria-hidden': 'true' }, icon('zoom-in', { size: 14 })))));
     } else if (demo.type === 'video') {
       if (demo.videoUrl) {
@@ -270,7 +428,7 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
         'aria-label': `Enlarge ${act.title} demo creation`,
         onClick: () => openImageLightbox(demo.src, `${act.title} — Demo Creation`, demo.caption),
       },
-      h('img', { src: demo.src, alt: demo.alt || `${act.title} demo`, class: 'demo-media-img', loading: 'eager', decoding: 'async' }),
+      h('img', { src: demo.src, alt: demo.alt || `${act.title} demo`, class: 'demo-media-img', loading: 'eager', decoding: 'sync' }),
       h('span', { class: 'demo-enlarge-chip' }, icon('zoom-in', { size: 13 }), 'Click to enlarge'));
     }
 
@@ -355,7 +513,7 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
           }, icon('copy', { size: 13 }), h('span', null, 'Copy'));
 
           copyBtn.addEventListener('click', async () => {
-            const payload = idea.copyText || `${idea.title}: ${idea.text}`;
+            const payload = idea.copyText || String(idea.text || '').replace(/^[“"]|[”"]$/g, '');
             const ok = await copyText(payload);
             toast(ok ? 'Prompt copied!' : 'Could not copy', { type: ok ? 'success' : 'error' });
             if (ok) {
