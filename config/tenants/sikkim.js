@@ -319,7 +319,7 @@ export default {
             type: 'video',
             badge: '🎬 Demo Video',
             videoUrl: 'assets/tenants/sikkim/Animate%20a%20Charactor.mp4',
-            poster: '',
+            poster: 'assets/tenants/sikkim/demo-animate-poster.jpg',
             captionLabel: 'Script used for this demo: ',
             caption:
               '“Hello friends! Today I want to tell you about Sikkim, a small and beautiful state in the mountains of India. Sikkim was the first state in India where every farm became organic, so farmers grow food without chemicals. Its state animal is the red panda, a shy, fluffy animal that lives high up in the trees. The people of Sikkim work hard to keep their towns clean and green. Let’s learn from Sikkim and take care of nature too!”',

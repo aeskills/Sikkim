@@ -105,7 +105,7 @@ export function VideoPlayer({
       h('video', {
         src: info.src,
         controls: true,
-        preload: poster ? 'none' : 'metadata',
+        preload: 'metadata',
         playsinline: true,
         autoplay: autoplay || null,
         poster: poster || null,

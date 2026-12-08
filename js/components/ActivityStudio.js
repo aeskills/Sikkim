@@ -535,15 +535,19 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
         }))
       : null;
 
-    // CTA row (Primary Adobe Express red pill + optional Watch Video Tutorial button)
-    const ctaRow = h('div', { class: 'activity-cta-row' },
+    // CTA row (Primary Adobe Express pill + optional Watch Video Tutorial button; highlighted full-width launch button when solo)
+    const isSoloCta = !act.tutorialButtonLabel;
+    const ctaRow = h('div', { class: `activity-cta-row ${isSoloCta ? 'is-solo' : ''}`.trim() },
       h('a', {
-        class: 'btn btn-primary btn-pill activity-primary-cta',
+        class: `btn btn-primary btn-pill activity-primary-cta ${isSoloCta ? 'is-highlighted' : ''}`.trim(),
         href: act.ctaUrl || cfg.brand.adobeExpressUrl || 'https://new.express.adobe.com/',
         target: '_blank',
         rel: 'noopener noreferrer',
         onClick: () => trackEvent('activity_cta_click', { activity: act.id, section: 'student' }),
-      }, act.ctaLabel || 'Create on Adobe Express', icon('external', { size: 15 })),
+      },
+      isSoloCta ? icon('sparkles', { size: 17 }) : null,
+      h('span', null, act.ctaLabel || 'Create on Adobe Express'),
+      icon('external', { size: isSoloCta ? 16 : 15 })),
       act.tutorialButtonLabel
         ? h('button', {
           type: 'button',
@@ -644,7 +648,11 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
           }, icon('trophy', { size: 17 }), studioCfg.certificateButtonLabel || 'Get Certificate')))
       : null;
 
-    return h('article', { class: 'activity-card', 'aria-labelledby': `activity-title-${act.id}` },
+    const demoKind = act.demo?.type ? `is-${act.demo.type}` : '';
+    return h('article', {
+      class: `activity-card ${demoKind} ${isSoloCta ? 'has-solo-cta' : ''}`.trim(),
+      'aria-labelledby': `activity-title-${act.id}`,
+    },
       h('div', { class: 'activity-card-head' },
         h('span', { class: 'activity-num-badge', 'aria-hidden': 'true' }, String(act.number)),
         h('h3', { id: `activity-title-${act.id}`, class: 'activity-card-title' }, act.title)),
