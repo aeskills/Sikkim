@@ -2910,38 +2910,9 @@
   gap: 0.65rem;
   margin-top: auto;
 }
-.activity-cta-row.is-solo {
-  width: 100%;
-}
 .activity-primary-cta {
   padding: 0.68rem 1.35rem;
   font-size: 0.88rem;
-}
-.activity-primary-cta.is-highlighted {
-  width: 100%;
-  min-height: 50px;
-  padding: 0.8rem 1.35rem;
-  font-size: 0.94rem;
-  font-weight: var(--fw-extrabold);
-  letter-spacing: 0.01em;
-  color: #ffffff !important;
-  background: linear-gradient(95deg, #eb1000 0%, #e11d48 54%, #7c3aed 100%);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow:
-    0 14px 28px -6px rgba(225, 29, 72, 0.46),
-    0 0 0 4px rgba(235, 16, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  justify-content: center;
-  gap: 0.55rem;
-  transition: transform 260ms var(--ease-out-expo), box-shadow 260ms var(--ease-out-expo), filter 200ms ease;
-}
-.activity-primary-cta.is-highlighted:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.04);
-  box-shadow:
-    0 18px 34px -6px rgba(124, 58, 237, 0.52),
-    0 0 0 5px rgba(235, 16, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .activity-tutorial-btn {
   padding: 0.58rem 1.1rem;
