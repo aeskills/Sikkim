@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Mt. Kanchenjunga golden sunrise demo illustration">
+  <defs>
+    <linearGradient id="c1Sky" x1="0" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="45%" stop-color="#f43f5e"/>
+      <stop offset="78%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="c1Snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#c1Sky)"/>
+  <circle cx="290" cy="115" r="46" fill="#fef9c3" opacity="0.9"/>
+  <!-- Kanchenjunga peaks -->
+  <path d="M-10 270 L95 140 L165 200 L225 102 L310 198 L360 156 L410 270 Z" fill="#4c1d95"/>
+  <path d="M225 102 L192 152 L225 142 L262 154 Z" fill="url(#c1Snow)"/>
+  <path d="M95 140 L68 178 L98 170 L122 178 Z" fill="url(#c1Snow)"/>
+  <!-- Rolling misty foothills -->
+  <path d="M0 285 Q110 240 220 272 T400 258 L400 400 L0 400 Z" fill="#1e1b4b" opacity="0.88"/>
+  <path d="M0 322 Q150 288 280 326 T400 315 L400 400 L0 400 Z" fill="#0f172a"/>
+  <!-- Prayer flag silhouette -->
+  <path d="M18 220 Q180 265 385 210" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
+  <rect x="60" y="232" width="22" height="16" fill="#38bdf8"/>
+  <rect x="96" y="239" width="22" height="16" fill="#ffffff"/>
+  <rect x="132" y="244" width="22" height="16" fill="#ef4444"/>
+  <rect x="168" y="246" width="22" height="16" fill="#22c55e"/>
+  <rect x="204" y="245" width="22" height="16" fill="#facc15"/>
+  <text x="20" y="380" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" fill="#fde68a">Mt. Kanchenjunga Dawn</text>
+</svg>

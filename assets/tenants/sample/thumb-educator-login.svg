@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="tlbg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#tlbg)"/>
+  <rect x="44" y="42" width="144" height="28" rx="14" fill="#ffffff" stroke="#fecaca"/>
+  <circle cx="62" cy="56" r="5" fill="#eb1000"/>
+  <text x="76" y="60" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#b91c1c">TEACHER GUIDE</text>
+  <text x="44" y="114" font-family="Inter, sans-serif" font-size="34" font-weight="900" fill="#0f172a">Teacher Login</text>
+  <text x="44" y="150" font-family="Inter, sans-serif" font-size="28" font-weight="900" fill="#5448ff">Adobe Express</text>
+  <text x="44" y="180" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#475569">Step-by-step educator sign-in guide</text>
+  <circle cx="54" cy="218" r="10" fill="#5448ff"/><text x="50" y="222" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">1</text>
+  <text x="74" y="222" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Open Adobe Express for Education</text>
+  <circle cx="54" cy="250" r="10" fill="#eb1000"/><text x="50" y="254" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">2</text>
+  <text x="74" y="254" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Sign in with your school email</text>
+  <circle cx="54" cy="282" r="10" fill="#10b981"/><text x="50" y="286" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">3</text>
+  <text x="74" y="286" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Unlock classroom templates &amp; AI tools</text>
+  <rect x="356" y="54" width="244" height="250" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="380" y="78" width="196" height="58" rx="10" fill="#eef2ff"/>
+  <text x="394" y="102" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#3730a3">Educator Account</text>
+  <text x="394" y="121" font-family="Inter, sans-serif" font-size="11" fill="#4f46e5">Free creative tools for teachers</text>
+  <rect x="380" y="154" width="92" height="60" rx="10" fill="#fff1f2"/>
+  <rect x="484" y="154" width="92" height="60" rx="10" fill="#f0f9ff"/>
+  <rect x="380" y="232" width="196" height="40" rx="20" fill="#5448ff"/>
+  <text x="424" y="257" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Launch Portal →</text>
+</svg>

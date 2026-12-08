@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" fill="none">
+  <defs>
+    <linearGradient id="regGrad" x1="100" y1="45" x2="360" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff3b30"/>
+      <stop offset="48%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#4f46e5" flood-opacity="0.25"/>
+    </filter>
+    <filter id="cardSh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <!-- Orbit rings -->
+  <circle cx="230" cy="198" r="168" stroke="#5448ff" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="230" cy="198" r="122" stroke="#eb1000" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="5 7"/>
+
+  <!-- Stylized generic region silhouette -->
+  <g filter="url(#drop)">
+    <path d="M196 42c36-10 74 4 102 28 24 21 38 52 46 84 8 34 10 72-4 104-14 33-42 62-76 76-34 14-74 14-106-4-30-17-48-48-58-82-10-34-12-72 2-105 14-34 40-62 72-82 7-5 14-16 22-19z" fill="url(#regGrad)"/>
+    <!-- Network lines -->
+    <path d="M182 142L242 114L286 184L224 252L168 206Z" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M182 142L286 184M242 114L224 252" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2"/>
+    <!-- Nodes -->
+    <circle cx="182" cy="142" r="7" fill="#fde047" stroke="#ffffff" stroke-width="2.5"/>
+    <circle cx="242" cy="114" r="6" fill="#ffffff"/>
+    <circle cx="286" cy="184" r="6.5" fill="#ffffff"/>
+    <circle cx="224" cy="252" r="7" fill="#fde047" stroke="#ffffff" stroke-width="2.5"/>
+    <circle cx="168" cy="206" r="5" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- Floating label 1 -->
+  <g filter="url(#cardSh)">
+    <rect x="28" y="88" width="150" height="46" rx="14" fill="#ffffff" fill-opacity="0.96" stroke="#e2e8f0"/>
+    <circle cx="48" cy="111" r="6" fill="#eb1000"/>
+    <text x="64" y="108" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">Central Zone</text>
+    <text x="64" y="123" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#5448ff">Schools Connected</text>
+  </g>
+
+  <!-- Floating label 2 -->
+  <g filter="url(#cardSh)">
+    <rect x="284" y="246" width="150" height="46" rx="14" fill="#ffffff" fill-opacity="0.96" stroke="#e2e8f0"/>
+    <circle cx="304" cy="269" r="6" fill="#5448ff"/>
+    <text x="320" y="266" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">Creative Hubs</text>
+    <text x="320" y="281" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#eb1000">Students &amp; Teachers</text>
+  </g>
+</svg>

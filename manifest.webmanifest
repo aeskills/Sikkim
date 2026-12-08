@@ -1,0 +1,19 @@
+{
+  "name": "Sikkim X Adobe Express for Education",
+  "short_name": "Sikkim X Adobe Express",
+  "description": "Help for students and teachers in Sikkim: find your Adobe Express login, explore creative activities, train with CPD and download the app.",
+  "start_url": "./#/student",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#ffffff",
+  "background_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "assets/tenants/sikkim/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

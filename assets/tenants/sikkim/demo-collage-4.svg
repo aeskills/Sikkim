@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="MG Marg Gangtok evening lanterns demo illustration">
+  <defs>
+    <linearGradient id="c4Sky" x1="0" y1="0" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="60%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#c4Sky)"/>
+  <!-- Twinkling stars -->
+  <circle cx="62" cy="48" r="2.5" fill="#fef08a"/>
+  <circle cx="148" cy="36" r="2" fill="#ffffff"/>
+  <circle cx="290" cy="54" r="2.5" fill="#fef08a"/>
+  <circle cx="342" cy="88" r="2" fill="#ffffff"/>
+  <!-- Heritage Gangtok buildings -->
+  <rect x="18" y="168" width="96" height="145" rx="6" fill="#312e81"/>
+  <path d="M8 172 L66 132 L124 172 Z" fill="#eb1000"/>
+  <rect x="286" y="156" width="96" height="158" rx="6" fill="#312e81"/>
+  <path d="M276 160 L334 120 L392 160 Z" fill="#eb1000"/>
+  <!-- Glowing windows -->
+  <rect x="38" y="196" width="20" height="26" rx="3" fill="#fde047"/>
+  <rect x="74" y="196" width="20" height="26" rx="3" fill="#fde047"/>
+  <rect x="306" y="186" width="20" height="26" rx="3" fill="#fde047"/>
+  <rect x="342" y="186" width="20" height="26" rx="3" fill="#fde047"/>
+  <!-- Promenade pavement -->
+  <path d="M0 310 L400 310 L400 400 L0 400 Z" fill="#1e293b"/>
+  <path d="M135 310 L105 400 L295 400 L265 310 Z" fill="#475569"/>
+  <!-- Warm glowing street lamps -->
+  <line x1="154" y1="220" x2="154" y2="335" stroke="#0f172a" stroke-width="5"/>
+  <circle cx="154" cy="216" r="18" fill="#fef08a" opacity="0.35"/>
+  <circle cx="154" cy="216" r="9" fill="#fef9c3"/>
+  <line x1="246" y1="220" x2="246" y2="335" stroke="#0f172a" stroke-width="5"/>
+  <circle cx="246" cy="216" r="18" fill="#fef08a" opacity="0.35"/>
+  <circle cx="246" cy="216" r="9" fill="#fef9c3"/>
+  <text x="20" y="380" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" fill="#fde68a">MG Marg Evening Glow</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Tsomgo Lake and Himalayan prayer flags demo illustration">
+  <defs>
+    <linearGradient id="c2Sky" x1="0" y1="0" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="c2Lake" x1="0" y1="220" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#c2Sky)"/>
+  <circle cx="96" cy="76" r="32" fill="#fef08a" opacity="0.9"/>
+  <path d="M0 228 L88 122 L175 186 L282 104 L400 220 L400 245 L0 245 Z" fill="#334155"/>
+  <path d="M282 104 L245 148 L284 140 L318 152 Z" fill="#f8fafc"/>
+  <path d="M88 122 L62 156 L92 150 L114 158 Z" fill="#f8fafc"/>
+  <!-- Emerald glacial lake -->
+  <rect x="0" y="226" width="400" height="174" fill="url(#c2Lake)"/>
+  <ellipse cx="200" cy="272" rx="130" ry="12" fill="#7dd3fc" opacity="0.35"/>
+  <ellipse cx="160" cy="316" rx="95" ry="9" fill="#a7f3d0" opacity="0.35"/>
+  <!-- Shoreline + prayer flags -->
+  <path d="M0 326 Q95 304 168 355 L168 400 L0 400 Z" fill="#1e293b"/>
+  <path d="M0 78 Q195 148 400 74" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="52" y="96" width="26" height="19" fill="#2563eb"/>
+  <rect x="94" y="108" width="26" height="19" fill="#ffffff"/>
+  <rect x="136" y="116" width="26" height="19" fill="#eb1000"/>
+  <rect x="178" y="120" width="26" height="19" fill="#16a34a"/>
+  <rect x="220" y="118" width="26" height="19" fill="#facc15"/>
+  <rect x="262" y="110" width="26" height="19" fill="#2563eb"/>
+  <text x="20" y="380" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" fill="#e0f2fe">Tsomgo Glacial Lake</text>
+</svg>

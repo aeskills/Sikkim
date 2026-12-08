@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" role="img" aria-label="Sikkim Teacher Training CPD Portal Preview">
+  <defs>
+    <linearGradient id="cpdBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff7f7"/>
+      <stop offset="55%" stop-color="#f8faff"/>
+      <stop offset="100%" stop-color="#f3e8ff"/>
+    </linearGradient>
+    <linearGradient id="cpdAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#eb1000"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+    <filter id="cpdCardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e1b4b" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#cpdBg)"/>
+
+  <!-- Portal top bar -->
+  <rect x="0" y="0" width="800" height="52" fill="#ffffff"/>
+  <line x1="0" y1="52" x2="800" y2="52" stroke="#e2e8f0"/>
+  <rect x="28" y="14" width="38" height="24" rx="6" fill="#eb1000"/>
+  <text x="47" y="30" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="11" font-weight="800" fill="#ffffff">CPD</text>
+  <text x="78" y="30" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Sikkim Educator CPD Portal</text>
+  <rect x="646" y="13" width="126" height="26" rx="13" fill="#eb1000"/>
+  <text x="709" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#ffffff">Start Training →</text>
+
+  <!-- Left hero text inside portal mockup -->
+  <rect x="28" y="74" width="370" height="32" rx="16" fill="#ffffff" stroke="#fecaca"/>
+  <circle cx="48" cy="90" r="6" fill="#eb1000"/>
+  <text x="64" y="94" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#334155">Official Adobe Express Educator Certification</text>
+
+  <text x="28" y="150" font-family="Space Grotesk, Inter, sans-serif" font-size="25" font-weight="800" fill="#0f172a">Elevate your <tspan fill="#eb1000">teaching</tspan></text>
+  <text x="28" y="182" font-family="Space Grotesk, Inter, sans-serif" font-size="25" font-weight="800" fill="#0f172a"><tspan fill="#eb1000">practice in Sikkim</tspan> with</text>
+  <text x="28" y="214" font-family="Space Grotesk, Inter, sans-serif" font-size="25" font-weight="800" fill="#0f172a">structured, certified learning</text>
+
+  <text x="28" y="250" font-family="Inter, sans-serif" font-size="12.5" font-weight="500" fill="#475569">Self-paced digital pedagogy modules, classroom AI lessons,</text>
+  <text x="28" y="270" font-family="Inter, sans-serif" font-size="12.5" font-weight="500" fill="#475569">applied projects, and verified CPD recognition for teachers.</text>
+
+  <!-- Right circular classroom teaching illustration -->
+  <g transform="translate(612 192)" filter="url(#cpdCardShadow)">
+    <circle cx="0" cy="0" r="112" fill="#e0f2fe" stroke="#ffffff" stroke-width="6"/>
+    <clipPath id="cpdCircleClip">
+      <circle cx="0" cy="0" r="106"/>
+    </clipPath>
+    <g clip-path="url(#cpdCircleClip)">
+      <rect x="-120" y="-120" width="240" height="240" fill="#f0f9ff"/>
+      <!-- Whiteboard -->
+      <rect x="-86" y="-82" width="172" height="86" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+      <rect x="-70" y="-66" width="54" height="44" rx="6" fill="#fef3c7"/>
+      <rect x="-6" y="-66" width="76" height="12" rx="4" fill="#eb1000" opacity="0.8"/>
+      <rect x="-6" y="-46" width="60" height="8" rx="4" fill="#94a3b8"/>
+      <rect x="-6" y="-32" width="68" height="8" rx="4" fill="#cbd5e1"/>
+      <!-- Teacher & student -->
+      <circle cx="-38" cy="14" r="24" fill="#fed7aa"/>
+      <path d="M-62 12 Q-38 -16 -14 12 Z" fill="#1e293b"/>
+      <rect x="-68" y="38" width="60" height="74" rx="16" fill="#eb1000"/>
+      <circle cx="42" cy="24" r="20" fill="#fde68a"/>
+      <path d="M22 22 Q42 0 62 22 Z" fill="#0f172a"/>
+      <rect x="16" y="46" width="52" height="66" rx="14" fill="#4f46e5"/>
+      <!-- Laptop -->
+      <rect x="-12" y="64" width="58" height="36" rx="6" fill="#0f172a"/>
+      <rect x="-6" y="70" width="46" height="24" rx="3" fill="#38bdf8"/>
+    </g>
+  </g>
+
+  <!-- Bottom 3 CPD feature cards -->
+  <g filter="url(#cpdCardShadow)">
+    <rect x="28" y="320" width="234" height="98" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="44" y="336" width="96" height="18" rx="9" fill="#fef2f2"/>
+    <text x="54" y="349" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#eb1000">MODULE 01</text>
+    <text x="44" y="376" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Digital Pedagogy</text>
+    <text x="44" y="396" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#64748b">Classroom-ready templates</text>
+
+    <rect x="282" y="320" width="234" height="98" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="298" y="336" width="96" height="18" rx="9" fill="#f5f3ff"/>
+    <text x="308" y="349" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#7c3aed">MODULE 02</text>
+    <text x="298" y="376" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Classroom-Safe AI</text>
+    <text x="298" y="396" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#64748b">Visual lessons &amp; storytelling</text>
+
+    <rect x="536" y="320" width="236" height="98" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="552" y="336" width="110" height="18" rx="9" fill="#ecfdf5"/>
+    <text x="562" y="349" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#059669">CERTIFICATION</text>
+    <text x="552" y="376" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">CPD Certificate</text>
+    <text x="552" y="396" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#64748b">Verified educator recognition</text>
+  </g>
+</svg>

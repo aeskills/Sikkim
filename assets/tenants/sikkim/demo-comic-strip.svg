@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none" role="img" aria-label="Sikkim Demo Comic Strip — The Mountain Library">
+  <defs>
+    <linearGradient id="cmBg" x1="0" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="cmSky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="55%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="cmSky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="cmSky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f5d0fe"/>
+    </linearGradient>
+    <linearGradient id="cmSky4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Comic Frame -->
+  <rect width="800" height="540" rx="18" fill="url(#cmBg)"/>
+
+  <!-- Comic Header Banner -->
+  <rect x="24" y="16" width="752" height="54" rx="12" fill="#facc15" stroke="#ffffff" stroke-width="3"/>
+  <text x="400" y="51" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="30" font-weight="900" letter-spacing="0.02em" fill="#1e1b4b">THE HIMALAYAN BOOK EXPRESS</text>
+
+  <!-- Panel 1 (Top Left) -->
+  <g transform="translate(24 84)">
+    <rect width="368" height="206" rx="12" fill="url(#cmSky1)" stroke="#ffffff" stroke-width="3"/>
+    <circle cx="310" cy="48" r="24" fill="#fffbeb" opacity="0.9"/>
+    <path d="M0 142 L95 62 L180 128 L272 52 L368 132 L368 206 L0 206 Z" fill="#94a3b8"/>
+    <path d="M95 62 L64 90 L98 85 L126 92 Z" fill="#ffffff"/>
+    <path d="M272 52 L240 82 L276 76 L305 84 Z" fill="#ffffff"/>
+    <path d="M0 165 Q120 130 245 162 T368 158 L368 206 L0 206 Z" fill="#15803d"/>
+    <!-- Student character -->
+    <circle cx="115" cy="144" r="18" fill="#fed7aa"/>
+    <path d="M98 140 Q115 118 132 140 Z" fill="#0f172a"/>
+    <rect x="97" y="162" width="36" height="40" rx="10" fill="#eb1000"/>
+    <!-- Speech bubble -->
+    <rect x="148" y="14" width="204" height="54" rx="12" fill="#ffffff" stroke="#1e1b4b" stroke-width="2"/>
+    <text x="250" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">“Look! Our mountain friends</text>
+    <text x="250" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">need storybooks today!”</text>
+    <rect x="10" y="10" width="28" height="24" rx="6" fill="#eb1000"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#ffffff">1</text>
+  </g>
+
+  <!-- Panel 2 (Top Right) -->
+  <g transform="translate(408 84)">
+    <rect width="368" height="206" rx="12" fill="url(#cmSky2)" stroke="#ffffff" stroke-width="3"/>
+    <!-- Prayer flags -->
+    <path d="M12 30 Q184 62 356 26" stroke="#334155" stroke-width="2"/>
+    <rect x="52" y="35" width="22" height="16" rx="2" fill="#2563eb"/>
+    <rect x="92" y="42" width="22" height="16" rx="2" fill="#ffffff"/>
+    <rect x="132" y="46" width="22" height="16" rx="2" fill="#eb1000"/>
+    <rect x="172" y="47" width="22" height="16" rx="2" fill="#16a34a"/>
+    <rect x="212" y="45" width="22" height="16" rx="2" fill="#facc15"/>
+    <rect x="252" y="40" width="22" height="16" rx="2" fill="#2563eb"/>
+    <!-- Hills + Red Panda -->
+    <path d="M0 156 Q180 120 368 158 L368 206 L0 206 Z" fill="#16a34a"/>
+    <ellipse cx="268" cy="166" rx="26" ry="18" fill="#c2410c"/>
+    <circle cx="292" cy="148" r="15" fill="#ea580c"/>
+    <circle cx="283" cy="136" r="5" fill="#ffffff"/>
+    <circle cx="301" cy="136" r="5" fill="#ffffff"/>
+    <circle cx="292" cy="151" r="4" fill="#0f172a"/>
+    <!-- Backpack with books -->
+    <rect x="92" y="136" width="52" height="58" rx="12" fill="#4f46e5"/>
+    <rect x="102" y="122" width="14" height="20" rx="3" fill="#facc15"/>
+    <rect x="120" y="118" width="14" height="24" rx="3" fill="#eb1000"/>
+    <rect x="16" y="74" width="208" height="44" rx="12" fill="#ffffff" stroke="#1e1b4b" stroke-width="2"/>
+    <text x="120" y="93" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">“A red panda showed us</text>
+    <text x="120" y="109" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">the shortcut through the pines!”</text>
+    <rect x="10" y="10" width="28" height="24" rx="6" fill="#7c3aed"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#ffffff">2</text>
+  </g>
+
+  <!-- Panel 3 (Bottom Left) -->
+  <g transform="translate(24 306)">
+    <rect width="368" height="206" rx="12" fill="url(#cmSky3)" stroke="#ffffff" stroke-width="3"/>
+    <!-- Mountain bridge -->
+    <path d="M0 176 L368 176 L368 206 L0 206 Z" fill="#0284c7" opacity="0.55"/>
+    <path d="M0 132 Q184 166 368 132" stroke="#92400e" stroke-width="7"/>
+    <path d="M0 100 Q184 138 368 100" stroke="#78350f" stroke-width="3"/>
+    <!-- Two students crossing -->
+    <circle cx="145" cy="112" r="14" fill="#fed7aa"/>
+    <rect x="132" y="126" width="26" height="30" rx="8" fill="#0ea5e9"/>
+    <circle cx="212" cy="112" r="14" fill="#fed7aa"/>
+    <rect x="199" y="126" width="26" height="30" rx="8" fill="#eb1000"/>
+    <rect x="86" y="16" width="252" height="44" rx="12" fill="#ffffff" stroke="#1e1b4b" stroke-width="2"/>
+    <text x="212" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">“Hold on tight! Over the Teesta</text>
+    <text x="212" y="51" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">bridge with our book bags!”</text>
+    <rect x="10" y="10" width="28" height="24" rx="6" fill="#0284c7"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#ffffff">3</text>
+  </g>
+
+  <!-- Panel 4 (Bottom Right) -->
+  <g transform="translate(408 306)">
+    <rect width="368" height="206" rx="12" fill="url(#cmSky4)" stroke="#ffffff" stroke-width="3"/>
+    <!-- Classroom table + happy students -->
+    <rect x="44" y="150" width="280" height="42" rx="10" fill="#b45309"/>
+    <circle cx="110" cy="118" r="17" fill="#fed7aa"/>
+    <rect x="92" y="136" width="36" height="28" rx="8" fill="#7c3aed"/>
+    <circle cx="184" cy="114" r="17" fill="#fed7aa"/>
+    <rect x="166" y="132" width="36" height="32" rx="8" fill="#eb1000"/>
+    <circle cx="258" cy="118" r="17" fill="#fed7aa"/>
+    <rect x="240" y="136" width="36" height="28" rx="8" fill="#0d9488"/>
+    <!-- Open books on desk -->
+    <rect x="148" y="156" width="32" height="20" rx="3" fill="#ffffff"/>
+    <rect x="188" y="156" width="32" height="20" rx="3" fill="#fef08a"/>
+    <rect x="68" y="16" width="268" height="48" rx="12" fill="#ffffff" stroke="#1e1b4b" stroke-width="2"/>
+    <text x="202" y="37" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">“Hooray! Now every village school</text>
+    <text x="202" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">in Sikkim has new stories to read!”</text>
+    <rect x="10" y="10" width="28" height="24" rx="6" fill="#16a34a"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#ffffff">4</text>
+  </g>
+</svg>

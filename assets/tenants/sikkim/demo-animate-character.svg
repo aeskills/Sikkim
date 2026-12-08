@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" role="img" aria-label="Sikkim Animate a Character Demo Preview">
+  <defs>
+    <linearGradient id="anBg" x1="0" y1="0" x2="0" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cffafe"/>
+      <stop offset="55%" stop-color="#a7f3d0"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#anBg)"/>
+  <!-- Distant Himalayan peaks -->
+  <path d="M0 245 L140 130 L265 205 L425 110 L590 212 L715 142 L800 220 L800 300 L0 300 Z" fill="#6ee7b7" opacity="0.55"/>
+  <!-- Tall Himalayan bamboo stalks -->
+  <g stroke="#047857" stroke-width="14" stroke-linecap="round" opacity="0.5">
+    <line x1="88" y1="20" x2="96" y2="390"/>
+    <line x1="152" y1="0" x2="146" y2="395"/>
+    <line x1="654" y1="15" x2="660" y2="390"/>
+    <line x1="726" y1="0" x2="718" y2="395"/>
+  </g>
+  <!-- Forest floor -->
+  <path d="M0 326 Q220 296 440 328 T800 315 L800 450 L0 450 Z" fill="#065f46"/>
+  <!-- Cute animated student character -->
+  <g transform="translate(230 105)">
+    <ellipse cx="90" cy="256" rx="46" ry="12" fill="#022c22" opacity="0.35"/>
+    <!-- Body -->
+    <rect x="52" y="142" width="76" height="96" rx="26" fill="#eb1000"/>
+    <path d="M74 142 L90 170 L106 142 Z" fill="#ffffff"/>
+    <!-- Head -->
+    <circle cx="90" cy="96" r="46" fill="#fed7aa"/>
+    <path d="M44 92 Q54 42 90 42 Q126 42 136 92 Q118 76 90 76 Q62 76 44 92 Z" fill="#0f172a"/>
+    <!-- Friendly face -->
+    <circle cx="74" cy="98" r="5" fill="#0f172a"/>
+    <circle cx="106" cy="98" r="5" fill="#0f172a"/>
+    <ellipse cx="90" cy="116" rx="10" ry="7" fill="#991b1b"/>
+    <ellipse cx="90" cy="119" rx="6" ry="3.5" fill="#fda4af"/>
+  </g>
+  <!-- Animated voice wave bubble -->
+  <g transform="translate(422 118)">
+    <rect width="236" height="94" rx="20" fill="#ffffff" opacity="0.96"/>
+    <text x="22" y="34" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">“Namaste from Sikkim!”</text>
+    <text x="22" y="55" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569">Voice-synced animated clip</text>
+    <!-- Audio equalizer bars -->
+    <g fill="#7c3aed">
+      <rect x="24" y="68" width="6" height="12" rx="3"/>
+      <rect x="36" y="62" width="6" height="22" rx="3"/>
+      <rect x="48" y="66" width="6" height="16" rx="3"/>
+      <rect x="60" y="59" width="6" height="26" rx="3"/>
+      <rect x="72" y="65" width="6" height="17" rx="3"/>
+      <rect x="84" y="69" width="6" height="10" rx="3"/>
+    </g>
+    <text x="104" y="79" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#eb1000">0:00 / 0:25</text>
+  </g>
+  <!-- Bottom mock player bar -->
+  <rect x="0" y="396" width="800" height="54" fill="#0f172a" opacity="0.88"/>
+  <polygon points="34,413 34,433 50,423" fill="#ffffff"/>
+  <rect x="74" y="420" width="560" height="6" rx="3" fill="#475569"/>
+  <rect x="74" y="420" width="142" height="6" rx="3" fill="#eb1000"/>
+  <circle cx="216" cy="423" r="6" fill="#ffffff"/>
+  <text x="656" y="428" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#e2e8f0">0:06 / 0:25</text>
+</svg>

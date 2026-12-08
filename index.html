@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!--
+    Static defaults for crawlers and link previews.
+    At runtime, js/config-loader.js updates title, meta tags, favicon, Open Graph,
+    theme variables, PWA manifest, and optional GA4 from the active tenant config.
+  -->
+  <title>Sikkim X Adobe Express for Education</title>
+  <meta name="description" content="Help for students and teachers in Sikkim: find your Adobe Express login, explore creative activities, train with CPD and download the app.">
+  <meta name="application-name" content="Sikkim X Adobe Express for Education">
+  <meta name="apple-mobile-web-app-title" content="Sikkim X Adobe Express">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph / social (synced at runtime from tenant brand config) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sikkim X Adobe Express for Education">
+  <meta property="og:site_name" content="Sikkim X Adobe Express for Education">
+  <meta property="og:description" content="Find your Adobe Express login, explore creative activities, train with CPD and download the app.">
+  <meta property="og:image" content="assets/tenants/sikkim/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sikkim X Adobe Express for Education">
+  <meta name="twitter:description" content="Find your Adobe Express login, explore creative activities, train with CPD and download the app.">
+  <meta name="twitter:image" content="assets/tenants/sikkim/og-image.svg">
+
+  <!-- Icons & PWA manifest (updated at runtime per tenant) -->
+  <link rel="icon" id="favicon-link" href="assets/tenants/sikkim/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" id="apple-icon-link" href="assets/tenants/sikkim/favicon.svg">
+  <link rel="manifest" id="manifest-link" href="manifest.webmanifest">
+
+  <!--
+    Optional Google Analytics 4 (GA4) placeholder:
+    Leave commented here and set analytics.ga4MeasurementId in your tenant config file
+    (e.g. 'G-XXXXXXXXXX') to inject GA4 automatically at runtime with privacy-first defaults.
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX', {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+    </script>
+  -->
+
+  <!-- Fonts: Inter + Antigravity display & telemetry fonts (Space Grotesk, Plus Jakarta Sans, JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+
+  <link rel="modulepreload" href="config/active.js">
+  <link rel="modulepreload" href="js/config-loader.js">
+  <link rel="modulepreload" href="js/router.js">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-section="student">
+  <!-- Fixed Ambient Background (optional tenant backgroundImage, pastel wash, or Antigravity dust field) -->
+  <div class="site-bg" aria-hidden="true">
+    <div class="site-bg-image" id="site-bg-image"></div>
+    <div class="site-bg-tint"></div>
+    <div class="antigravity-field" id="antigravity-field"></div>
+  </div>
+
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
+
+  <div id="app-shell" class="app-shell">
+    <div id="header-root"></div>
+
+    <main id="main-content" class="app-main" tabindex="-1">
+      <div id="view-root" class="view-root">
+        <!-- Shown until tenant config & first view finish rendering -->
+        <div class="boot-skeleton" aria-hidden="true">
+          <div class="skeleton" style="height:28px;width:180px;margin:0 auto 1rem;border-radius:9999px"></div>
+          <div class="skeleton" style="height:56px;max-width:640px;margin:0 auto 1rem"></div>
+          <div class="skeleton" style="height:20px;max-width:480px;margin:0 auto 2.5rem"></div>
+          <div class="boot-grid">
+            <div class="skeleton" style="height:220px;border-radius:16px"></div>
+            <div class="skeleton" style="height:220px;border-radius:16px"></div>
+            <div class="skeleton" style="height:220px;border-radius:16px"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-root"></div>
+    <div id="bottom-nav-root"></div>
+  </div>
+
+  <!-- Drawer and modals mount here (outside the shell so #app-shell can be made inert) -->
+  <div id="overlay-root"></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <div id="route-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">This portal requires JavaScript to run. Please enable JavaScript in your browser settings.</div>
+  </noscript>
+</body>
+</html>

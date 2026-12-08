@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Temi Tea Garden and blooming rhododendrons in Sikkim">
+  <defs>
+    <linearGradient id="c3Sky" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#c3Sky)"/>
+  <!-- Mist & mountains -->
+  <path d="M0 195 L120 110 L240 175 L340 116 L400 170 L400 240 L0 240 Z" fill="#64748b" opacity="0.55"/>
+  <!-- Terraced emerald tea slopes -->
+  <path d="M0 212 Q140 165 280 205 T400 190 L400 400 L0 400 Z" fill="#15803d"/>
+  <path d="M0 258 Q160 216 320 260 T400 248 L400 400 L0 400 Z" fill="#16a34a"/>
+  <path d="M0 308 Q180 270 360 315 L400 308 L400 400 L0 400 Z" fill="#166534"/>
+  <!-- Red-roofed cottage -->
+  <rect x="260" y="192" width="54" height="34" rx="4" fill="#fffbeb"/>
+  <path d="M252 196 L287 168 L322 196 Z" fill="#eb1000"/>
+  <rect x="280" y="206" width="14" height="20" rx="2" fill="#92400e"/>
+  <!-- Blooming red rhododendrons -->
+  <g fill="#f43f5e">
+    <circle cx="64" cy="306" r="14"/><circle cx="82" cy="296" r="12"/><circle cx="76" cy="316" r="12"/>
+    <circle cx="332" cy="318" r="14"/><circle cx="348" cy="308" r="11"/>
+  </g>
+  <g fill="#fda4af">
+    <circle cx="68" cy="305" r="5"/><circle cx="336" cy="316" r="5"/>
+  </g>
+  <text x="20" y="380" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" fill="#dcfce7">Temi Tea Terraces</text>
+</svg>

@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "stu-1-cls-6a-01",
+    "schoolId": "sch-001",
+    "classId": "cls-6a",
+    "name": "Aarav Patel",
+    "rollNo": "1",
+    "admissionNo": "SCH1-6A-01",
+    "studentId": "aarav.6a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-1-cls-6a-02",
+    "schoolId": "sch-001",
+    "classId": "cls-6a",
+    "name": "Diya Verma",
+    "rollNo": "2",
+    "admissionNo": "SCH1-6A-02",
+    "studentId": "diya.6a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-1-cls-6a-03",
+    "schoolId": "sch-001",
+    "classId": "cls-6a",
+    "name": "Rohan Nair",
+    "rollNo": "3",
+    "admissionNo": "SCH1-6A-03",
+    "studentId": "rohan.6a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-1-cls-6a-04",
+    "schoolId": "sch-001",
+    "classId": "cls-6a",
+    "name": "Ananya Das",
+    "rollNo": "4",
+    "admissionNo": "SCH1-6A-04",
+    "studentId": "ananya.6a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-1-cls-6a-05",
+    "schoolId": "sch-001",
+    "classId": "cls-6a",
+    "name": "Kabir Rao",
+    "rollNo": "5",
+    "admissionNo": "SCH1-6A-05",
+    "studentId": "kabir.6a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-1-cls-6a-06",
+    "schoolId": "sch-001",
+    "classId": "cls-6a",
+    "name": "Meera Singh",
+    "rollNo": "6",
+    "admissionNo": "SCH1-6A-06",
+    "studentId": "meera.6a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-1-cls-6a-07",
+    "schoolId": "sch-001",
+    "classId": "cls-6a",
+    "name": "Vivaan Mehta",
+    "rollNo": "7",
+    "admissionNo": "SCH1-6A-07",
+    "studentId": "vivaan.6a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-1-cls-6a-08",
+    "schoolId": "sch-001",
+    "classId": "cls-6a",
+    "name": "Ishita Gupta",
+    "rollNo": "8",
+    "admissionNo": "SCH1-6A-08",
+    "studentId": "ishita.6a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-1-cls-7a-01",
+    "schoolId": "sch-001",
+    "classId": "cls-7a",
+    "name": "Aditya Verma",
+    "rollNo": "1",
+    "admissionNo": "SCH1-7A-01",
+    "studentId": "aditya.7a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-1-cls-7a-02",
+    "schoolId": "sch-001",
+    "classId": "cls-7a",
+    "name": "Kavya Nair",
+    "rollNo": "2",
+    "admissionNo": "SCH1-7A-02",
+    "studentId": "kavya.7a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-1-cls-7a-03",
+    "schoolId": "sch-001",
+    "classId": "cls-7a",
+    "name": "Arjun Das",
+    "rollNo": "3",
+    "admissionNo": "SCH1-7A-03",
+    "studentId": "arjun.7a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-1-cls-7a-04",
+    "schoolId": "sch-001",
+    "classId": "cls-7a",
+    "name": "Nisha Rao",
+    "rollNo": "4",
+    "admissionNo": "SCH1-7A-04",
+    "studentId": "nisha.7a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-1-cls-7a-05",
+    "schoolId": "sch-001",
+    "classId": "cls-7a",
+    "name": "Pranav Singh",
+    "rollNo": "5",
+    "admissionNo": "SCH1-7A-05",
+    "studentId": "pranav.7a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-1-cls-7a-06",
+    "schoolId": "sch-001",
+    "classId": "cls-7a",
+    "name": "Sneha Mehta",
+    "rollNo": "6",
+    "admissionNo": "SCH1-7A-06",
+    "studentId": "sneha.7a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-1-cls-7a-07",
+    "schoolId": "sch-001",
+    "classId": "cls-7a",
+    "name": "Reyansh Gupta",
+    "rollNo": "7",
+    "admissionNo": "SCH1-7A-07",
+    "studentId": "reyansh.7a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-1-cls-7a-08",
+    "schoolId": "sch-001",
+    "classId": "cls-7a",
+    "name": "Tanvi Bose",
+    "rollNo": "8",
+    "admissionNo": "SCH1-7A-08",
+    "studentId": "tanvi.7a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-1-cls-8a-01",
+    "schoolId": "sch-001",
+    "classId": "cls-8a",
+    "name": "Siddharth Nair",
+    "rollNo": "1",
+    "admissionNo": "SCH1-8A-01",
+    "studentId": "siddharth.8a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-1-cls-8a-02",
+    "schoolId": "sch-001",
+    "classId": "cls-8a",
+    "name": "Pooja Das",
+    "rollNo": "2",
+    "admissionNo": "SCH1-8A-02",
+    "studentId": "pooja.8a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-1-cls-8a-03",
+    "schoolId": "sch-001",
+    "classId": "cls-8a",
+    "name": "Karan Rao",
+    "rollNo": "3",
+    "admissionNo": "SCH1-8A-03",
+    "studentId": "karan.8a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-1-cls-8a-04",
+    "schoolId": "sch-001",
+    "classId": "cls-8a",
+    "name": "Riya Singh",
+    "rollNo": "4",
+    "admissionNo": "SCH1-8A-04",
+    "studentId": "riya.8a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-1-cls-8a-05",
+    "schoolId": "sch-001",
+    "classId": "cls-8a",
+    "name": "Dev Mehta",
+    "rollNo": "5",
+    "admissionNo": "SCH1-8A-05",
+    "studentId": "dev.8a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-1-cls-8a-06",
+    "schoolId": "sch-001",
+    "classId": "cls-8a",
+    "name": "Aanya Gupta",
+    "rollNo": "6",
+    "admissionNo": "SCH1-8A-06",
+    "studentId": "aanya.8a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-1-cls-8a-07",
+    "schoolId": "sch-001",
+    "classId": "cls-8a",
+    "name": "Yash Bose",
+    "rollNo": "7",
+    "admissionNo": "SCH1-8A-07",
+    "studentId": "yash.8a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-1-cls-8a-08",
+    "schoolId": "sch-001",
+    "classId": "cls-8a",
+    "name": "Mira Joshi",
+    "rollNo": "8",
+    "admissionNo": "SCH1-8A-08",
+    "studentId": "mira.8a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-2-cls-6a-01",
+    "schoolId": "sch-002",
+    "classId": "cls-6a",
+    "name": "Nikhil Reddy",
+    "rollNo": "1",
+    "admissionNo": "SCH2-6A-01",
+    "studentId": "nikhil.6a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-2-cls-6a-02",
+    "schoolId": "sch-002",
+    "classId": "cls-6a",
+    "name": "Tara Iyer",
+    "rollNo": "2",
+    "admissionNo": "SCH2-6A-02",
+    "studentId": "tara.6a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-2-cls-6a-03",
+    "schoolId": "sch-002",
+    "classId": "cls-6a",
+    "name": "Omkar Malhotra",
+    "rollNo": "3",
+    "admissionNo": "SCH2-6A-03",
+    "studentId": "omkar.6a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-2-cls-6a-04",
+    "schoolId": "sch-002",
+    "classId": "cls-6a",
+    "name": "Sana Bhat",
+    "rollNo": "4",
+    "admissionNo": "SCH2-6A-04",
+    "studentId": "sana.6a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-2-cls-6a-05",
+    "schoolId": "sch-002",
+    "classId": "cls-6a",
+    "name": "Vikram Sen",
+    "rollNo": "5",
+    "admissionNo": "SCH2-6A-05",
+    "studentId": "vikram.6a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-2-cls-6a-06",
+    "schoolId": "sch-002",
+    "classId": "cls-6a",
+    "name": "Leela Kulkarni",
+    "rollNo": "6",
+    "admissionNo": "SCH2-6A-06",
+    "studentId": "leela.6a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-2-cls-6a-07",
+    "schoolId": "sch-002",
+    "classId": "cls-6a",
+    "name": "Aarav Desai",
+    "rollNo": "7",
+    "admissionNo": "SCH2-6A-07",
+    "studentId": "aarav.6a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-2-cls-6a-08",
+    "schoolId": "sch-002",
+    "classId": "cls-6a",
+    "name": "Diya Choudhary",
+    "rollNo": "8",
+    "admissionNo": "SCH2-6A-08",
+    "studentId": "diya.6a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-2-cls-7b-01",
+    "schoolId": "sch-002",
+    "classId": "cls-7b",
+    "name": "Rohan Iyer",
+    "rollNo": "1",
+    "admissionNo": "SCH2-7B-01",
+    "studentId": "rohan.7b01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-2-cls-7b-02",
+    "schoolId": "sch-002",
+    "classId": "cls-7b",
+    "name": "Ananya Malhotra",
+    "rollNo": "2",
+    "admissionNo": "SCH2-7B-02",
+    "studentId": "ananya.7b02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-2-cls-7b-03",
+    "schoolId": "sch-002",
+    "classId": "cls-7b",
+    "name": "Kabir Bhat",
+    "rollNo": "3",
+    "admissionNo": "SCH2-7B-03",
+    "studentId": "kabir.7b03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-2-cls-7b-04",
+    "schoolId": "sch-002",
+    "classId": "cls-7b",
+    "name": "Meera Sen",
+    "rollNo": "4",
+    "admissionNo": "SCH2-7B-04",
+    "studentId": "meera.7b04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-2-cls-7b-05",
+    "schoolId": "sch-002",
+    "classId": "cls-7b",
+    "name": "Vivaan Kulkarni",
+    "rollNo": "5",
+    "admissionNo": "SCH2-7B-05",
+    "studentId": "vivaan.7b05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-2-cls-7b-06",
+    "schoolId": "sch-002",
+    "classId": "cls-7b",
+    "name": "Ishita Desai",
+    "rollNo": "6",
+    "admissionNo": "SCH2-7B-06",
+    "studentId": "ishita.7b06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-2-cls-7b-07",
+    "schoolId": "sch-002",
+    "classId": "cls-7b",
+    "name": "Aditya Choudhary",
+    "rollNo": "7",
+    "admissionNo": "SCH2-7B-07",
+    "studentId": "aditya.7b07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-2-cls-7b-08",
+    "schoolId": "sch-002",
+    "classId": "cls-7b",
+    "name": "Kavya Sharma",
+    "rollNo": "8",
+    "admissionNo": "SCH2-7B-08",
+    "studentId": "kavya.7b08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-2-cls-9a-01",
+    "schoolId": "sch-002",
+    "classId": "cls-9a",
+    "name": "Arjun Malhotra",
+    "rollNo": "1",
+    "admissionNo": "SCH2-9A-01",
+    "studentId": "arjun.9a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-2-cls-9a-02",
+    "schoolId": "sch-002",
+    "classId": "cls-9a",
+    "name": "Nisha Bhat",
+    "rollNo": "2",
+    "admissionNo": "SCH2-9A-02",
+    "studentId": "nisha.9a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-2-cls-9a-03",
+    "schoolId": "sch-002",
+    "classId": "cls-9a",
+    "name": "Pranav Sen",
+    "rollNo": "3",
+    "admissionNo": "SCH2-9A-03",
+    "studentId": "pranav.9a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-2-cls-9a-04",
+    "schoolId": "sch-002",
+    "classId": "cls-9a",
+    "name": "Sneha Kulkarni",
+    "rollNo": "4",
+    "admissionNo": "SCH2-9A-04",
+    "studentId": "sneha.9a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-2-cls-9a-05",
+    "schoolId": "sch-002",
+    "classId": "cls-9a",
+    "name": "Reyansh Desai",
+    "rollNo": "5",
+    "admissionNo": "SCH2-9A-05",
+    "studentId": "reyansh.9a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-2-cls-9a-06",
+    "schoolId": "sch-002",
+    "classId": "cls-9a",
+    "name": "Tanvi Choudhary",
+    "rollNo": "6",
+    "admissionNo": "SCH2-9A-06",
+    "studentId": "tanvi.9a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-2-cls-9a-07",
+    "schoolId": "sch-002",
+    "classId": "cls-9a",
+    "name": "Siddharth Sharma",
+    "rollNo": "7",
+    "admissionNo": "SCH2-9A-07",
+    "studentId": "siddharth.9a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-2-cls-9a-08",
+    "schoolId": "sch-002",
+    "classId": "cls-9a",
+    "name": "Pooja Patel",
+    "rollNo": "8",
+    "admissionNo": "SCH2-9A-08",
+    "studentId": "pooja.9a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-3-cls-6b-01",
+    "schoolId": "sch-003",
+    "classId": "cls-6b",
+    "name": "Karan Nair",
+    "rollNo": "1",
+    "admissionNo": "SCH3-6B-01",
+    "studentId": "karan.6b01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-3-cls-6b-02",
+    "schoolId": "sch-003",
+    "classId": "cls-6b",
+    "name": "Riya Das",
+    "rollNo": "2",
+    "admissionNo": "SCH3-6B-02",
+    "studentId": "riya.6b02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-3-cls-6b-03",
+    "schoolId": "sch-003",
+    "classId": "cls-6b",
+    "name": "Dev Rao",
+    "rollNo": "3",
+    "admissionNo": "SCH3-6B-03",
+    "studentId": "dev.6b03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-3-cls-6b-04",
+    "schoolId": "sch-003",
+    "classId": "cls-6b",
+    "name": "Aanya Singh",
+    "rollNo": "4",
+    "admissionNo": "SCH3-6B-04",
+    "studentId": "aanya.6b04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-3-cls-6b-05",
+    "schoolId": "sch-003",
+    "classId": "cls-6b",
+    "name": "Yash Mehta",
+    "rollNo": "5",
+    "admissionNo": "SCH3-6B-05",
+    "studentId": "yash.6b05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-3-cls-6b-06",
+    "schoolId": "sch-003",
+    "classId": "cls-6b",
+    "name": "Mira Gupta",
+    "rollNo": "6",
+    "admissionNo": "SCH3-6B-06",
+    "studentId": "mira.6b06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-3-cls-6b-07",
+    "schoolId": "sch-003",
+    "classId": "cls-6b",
+    "name": "Nikhil Bose",
+    "rollNo": "7",
+    "admissionNo": "SCH3-6B-07",
+    "studentId": "nikhil.6b07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-3-cls-6b-08",
+    "schoolId": "sch-003",
+    "classId": "cls-6b",
+    "name": "Tara Joshi",
+    "rollNo": "8",
+    "admissionNo": "SCH3-6B-08",
+    "studentId": "tara.6b08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-3-cls-8a-01",
+    "schoolId": "sch-003",
+    "classId": "cls-8a",
+    "name": "Omkar Das",
+    "rollNo": "1",
+    "admissionNo": "SCH3-8A-01",
+    "studentId": "omkar.8a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-3-cls-8a-02",
+    "schoolId": "sch-003",
+    "classId": "cls-8a",
+    "name": "Sana Rao",
+    "rollNo": "2",
+    "admissionNo": "SCH3-8A-02",
+    "studentId": "sana.8a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-3-cls-8a-03",
+    "schoolId": "sch-003",
+    "classId": "cls-8a",
+    "name": "Vikram Singh",
+    "rollNo": "3",
+    "admissionNo": "SCH3-8A-03",
+    "studentId": "vikram.8a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-3-cls-8a-04",
+    "schoolId": "sch-003",
+    "classId": "cls-8a",
+    "name": "Leela Mehta",
+    "rollNo": "4",
+    "admissionNo": "SCH3-8A-04",
+    "studentId": "leela.8a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-3-cls-8a-05",
+    "schoolId": "sch-003",
+    "classId": "cls-8a",
+    "name": "Aarav Gupta",
+    "rollNo": "5",
+    "admissionNo": "SCH3-8A-05",
+    "studentId": "aarav.8a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-3-cls-8a-06",
+    "schoolId": "sch-003",
+    "classId": "cls-8a",
+    "name": "Diya Bose",
+    "rollNo": "6",
+    "admissionNo": "SCH3-8A-06",
+    "studentId": "diya.8a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-3-cls-8a-07",
+    "schoolId": "sch-003",
+    "classId": "cls-8a",
+    "name": "Rohan Joshi",
+    "rollNo": "7",
+    "admissionNo": "SCH3-8A-07",
+    "studentId": "rohan.8a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-3-cls-8a-08",
+    "schoolId": "sch-003",
+    "classId": "cls-8a",
+    "name": "Ananya Kapoor",
+    "rollNo": "8",
+    "admissionNo": "SCH3-8A-08",
+    "studentId": "ananya.8a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-3-cls-10a-01",
+    "schoolId": "sch-003",
+    "classId": "cls-10a",
+    "name": "Kabir Rao",
+    "rollNo": "1",
+    "admissionNo": "SCH3-10A-01",
+    "studentId": "kabir.10a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-3-cls-10a-02",
+    "schoolId": "sch-003",
+    "classId": "cls-10a",
+    "name": "Meera Singh",
+    "rollNo": "2",
+    "admissionNo": "SCH3-10A-02",
+    "studentId": "meera.10a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-3-cls-10a-03",
+    "schoolId": "sch-003",
+    "classId": "cls-10a",
+    "name": "Vivaan Mehta",
+    "rollNo": "3",
+    "admissionNo": "SCH3-10A-03",
+    "studentId": "vivaan.10a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-3-cls-10a-04",
+    "schoolId": "sch-003",
+    "classId": "cls-10a",
+    "name": "Ishita Gupta",
+    "rollNo": "4",
+    "admissionNo": "SCH3-10A-04",
+    "studentId": "ishita.10a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-3-cls-10a-05",
+    "schoolId": "sch-003",
+    "classId": "cls-10a",
+    "name": "Aditya Bose",
+    "rollNo": "5",
+    "admissionNo": "SCH3-10A-05",
+    "studentId": "aditya.10a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-3-cls-10a-06",
+    "schoolId": "sch-003",
+    "classId": "cls-10a",
+    "name": "Kavya Joshi",
+    "rollNo": "6",
+    "admissionNo": "SCH3-10A-06",
+    "studentId": "kavya.10a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-3-cls-10a-07",
+    "schoolId": "sch-003",
+    "classId": "cls-10a",
+    "name": "Arjun Kapoor",
+    "rollNo": "7",
+    "admissionNo": "SCH3-10A-07",
+    "studentId": "arjun.10a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-3-cls-10a-08",
+    "schoolId": "sch-003",
+    "classId": "cls-10a",
+    "name": "Nisha Reddy",
+    "rollNo": "8",
+    "admissionNo": "SCH3-10A-08",
+    "studentId": "nisha.10a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-4-cls-7a-01",
+    "schoolId": "sch-004",
+    "classId": "cls-7a",
+    "name": "Pranav Malhotra",
+    "rollNo": "1",
+    "admissionNo": "SCH4-7A-01",
+    "studentId": "pranav.7a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-4-cls-7a-02",
+    "schoolId": "sch-004",
+    "classId": "cls-7a",
+    "name": "Sneha Bhat",
+    "rollNo": "2",
+    "admissionNo": "SCH4-7A-02",
+    "studentId": "sneha.7a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-4-cls-7a-03",
+    "schoolId": "sch-004",
+    "classId": "cls-7a",
+    "name": "Reyansh Sen",
+    "rollNo": "3",
+    "admissionNo": "SCH4-7A-03",
+    "studentId": "reyansh.7a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-4-cls-7a-04",
+    "schoolId": "sch-004",
+    "classId": "cls-7a",
+    "name": "Tanvi Kulkarni",
+    "rollNo": "4",
+    "admissionNo": "SCH4-7A-04",
+    "studentId": "tanvi.7a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-4-cls-7a-05",
+    "schoolId": "sch-004",
+    "classId": "cls-7a",
+    "name": "Siddharth Desai",
+    "rollNo": "5",
+    "admissionNo": "SCH4-7A-05",
+    "studentId": "siddharth.7a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-4-cls-7a-06",
+    "schoolId": "sch-004",
+    "classId": "cls-7a",
+    "name": "Pooja Choudhary",
+    "rollNo": "6",
+    "admissionNo": "SCH4-7A-06",
+    "studentId": "pooja.7a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-4-cls-7a-07",
+    "schoolId": "sch-004",
+    "classId": "cls-7a",
+    "name": "Karan Sharma",
+    "rollNo": "7",
+    "admissionNo": "SCH4-7A-07",
+    "studentId": "karan.7a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-4-cls-7a-08",
+    "schoolId": "sch-004",
+    "classId": "cls-7a",
+    "name": "Riya Patel",
+    "rollNo": "8",
+    "admissionNo": "SCH4-7A-08",
+    "studentId": "riya.7a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-4-cls-8b-01",
+    "schoolId": "sch-004",
+    "classId": "cls-8b",
+    "name": "Dev Bhat",
+    "rollNo": "1",
+    "admissionNo": "SCH4-8B-01",
+    "studentId": "dev.8b01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-4-cls-8b-02",
+    "schoolId": "sch-004",
+    "classId": "cls-8b",
+    "name": "Aanya Sen",
+    "rollNo": "2",
+    "admissionNo": "SCH4-8B-02",
+    "studentId": "aanya.8b02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-4-cls-8b-03",
+    "schoolId": "sch-004",
+    "classId": "cls-8b",
+    "name": "Yash Kulkarni",
+    "rollNo": "3",
+    "admissionNo": "SCH4-8B-03",
+    "studentId": "yash.8b03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-4-cls-8b-04",
+    "schoolId": "sch-004",
+    "classId": "cls-8b",
+    "name": "Mira Desai",
+    "rollNo": "4",
+    "admissionNo": "SCH4-8B-04",
+    "studentId": "mira.8b04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-4-cls-8b-05",
+    "schoolId": "sch-004",
+    "classId": "cls-8b",
+    "name": "Nikhil Choudhary",
+    "rollNo": "5",
+    "admissionNo": "SCH4-8B-05",
+    "studentId": "nikhil.8b05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-4-cls-8b-06",
+    "schoolId": "sch-004",
+    "classId": "cls-8b",
+    "name": "Tara Sharma",
+    "rollNo": "6",
+    "admissionNo": "SCH4-8B-06",
+    "studentId": "tara.8b06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-4-cls-8b-07",
+    "schoolId": "sch-004",
+    "classId": "cls-8b",
+    "name": "Omkar Patel",
+    "rollNo": "7",
+    "admissionNo": "SCH4-8B-07",
+    "studentId": "omkar.8b07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-4-cls-8b-08",
+    "schoolId": "sch-004",
+    "classId": "cls-8b",
+    "name": "Sana Verma",
+    "rollNo": "8",
+    "admissionNo": "SCH4-8B-08",
+    "studentId": "sana.8b08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-4-cls-9b-01",
+    "schoolId": "sch-004",
+    "classId": "cls-9b",
+    "name": "Vikram Sen",
+    "rollNo": "1",
+    "admissionNo": "SCH4-9B-01",
+    "studentId": "vikram.9b01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-4-cls-9b-02",
+    "schoolId": "sch-004",
+    "classId": "cls-9b",
+    "name": "Leela Kulkarni",
+    "rollNo": "2",
+    "admissionNo": "SCH4-9B-02",
+    "studentId": "leela.9b02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-4-cls-9b-03",
+    "schoolId": "sch-004",
+    "classId": "cls-9b",
+    "name": "Aarav Desai",
+    "rollNo": "3",
+    "admissionNo": "SCH4-9B-03",
+    "studentId": "aarav.9b03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-4-cls-9b-04",
+    "schoolId": "sch-004",
+    "classId": "cls-9b",
+    "name": "Diya Choudhary",
+    "rollNo": "4",
+    "admissionNo": "SCH4-9B-04",
+    "studentId": "diya.9b04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-4-cls-9b-05",
+    "schoolId": "sch-004",
+    "classId": "cls-9b",
+    "name": "Rohan Sharma",
+    "rollNo": "5",
+    "admissionNo": "SCH4-9B-05",
+    "studentId": "rohan.9b05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-4-cls-9b-06",
+    "schoolId": "sch-004",
+    "classId": "cls-9b",
+    "name": "Ananya Patel",
+    "rollNo": "6",
+    "admissionNo": "SCH4-9B-06",
+    "studentId": "ananya.9b06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-4-cls-9b-07",
+    "schoolId": "sch-004",
+    "classId": "cls-9b",
+    "name": "Kabir Verma",
+    "rollNo": "7",
+    "admissionNo": "SCH4-9B-07",
+    "studentId": "kabir.9b07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-4-cls-9b-08",
+    "schoolId": "sch-004",
+    "classId": "cls-9b",
+    "name": "Meera Nair",
+    "rollNo": "8",
+    "admissionNo": "SCH4-9B-08",
+    "studentId": "meera.9b08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-5-cls-6a-01",
+    "schoolId": "sch-005",
+    "classId": "cls-6a",
+    "name": "Vivaan Rao",
+    "rollNo": "1",
+    "admissionNo": "SCH5-6A-01",
+    "studentId": "vivaan.6a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-5-cls-6a-02",
+    "schoolId": "sch-005",
+    "classId": "cls-6a",
+    "name": "Ishita Singh",
+    "rollNo": "2",
+    "admissionNo": "SCH5-6A-02",
+    "studentId": "ishita.6a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-5-cls-6a-03",
+    "schoolId": "sch-005",
+    "classId": "cls-6a",
+    "name": "Aditya Mehta",
+    "rollNo": "3",
+    "admissionNo": "SCH5-6A-03",
+    "studentId": "aditya.6a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-5-cls-6a-04",
+    "schoolId": "sch-005",
+    "classId": "cls-6a",
+    "name": "Kavya Gupta",
+    "rollNo": "4",
+    "admissionNo": "SCH5-6A-04",
+    "studentId": "kavya.6a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-5-cls-6a-05",
+    "schoolId": "sch-005",
+    "classId": "cls-6a",
+    "name": "Arjun Bose",
+    "rollNo": "5",
+    "admissionNo": "SCH5-6A-05",
+    "studentId": "arjun.6a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-5-cls-6a-06",
+    "schoolId": "sch-005",
+    "classId": "cls-6a",
+    "name": "Nisha Joshi",
+    "rollNo": "6",
+    "admissionNo": "SCH5-6A-06",
+    "studentId": "nisha.6a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-5-cls-6a-07",
+    "schoolId": "sch-005",
+    "classId": "cls-6a",
+    "name": "Pranav Kapoor",
+    "rollNo": "7",
+    "admissionNo": "SCH5-6A-07",
+    "studentId": "pranav.6a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-5-cls-6a-08",
+    "schoolId": "sch-005",
+    "classId": "cls-6a",
+    "name": "Sneha Reddy",
+    "rollNo": "8",
+    "admissionNo": "SCH5-6A-08",
+    "studentId": "sneha.6a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-5-cls-7a-01",
+    "schoolId": "sch-005",
+    "classId": "cls-7a",
+    "name": "Reyansh Singh",
+    "rollNo": "1",
+    "admissionNo": "SCH5-7A-01",
+    "studentId": "reyansh.7a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-5-cls-7a-02",
+    "schoolId": "sch-005",
+    "classId": "cls-7a",
+    "name": "Tanvi Mehta",
+    "rollNo": "2",
+    "admissionNo": "SCH5-7A-02",
+    "studentId": "tanvi.7a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-5-cls-7a-03",
+    "schoolId": "sch-005",
+    "classId": "cls-7a",
+    "name": "Siddharth Gupta",
+    "rollNo": "3",
+    "admissionNo": "SCH5-7A-03",
+    "studentId": "siddharth.7a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-5-cls-7a-04",
+    "schoolId": "sch-005",
+    "classId": "cls-7a",
+    "name": "Pooja Bose",
+    "rollNo": "4",
+    "admissionNo": "SCH5-7A-04",
+    "studentId": "pooja.7a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-5-cls-7a-05",
+    "schoolId": "sch-005",
+    "classId": "cls-7a",
+    "name": "Karan Joshi",
+    "rollNo": "5",
+    "admissionNo": "SCH5-7A-05",
+    "studentId": "karan.7a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-5-cls-7a-06",
+    "schoolId": "sch-005",
+    "classId": "cls-7a",
+    "name": "Riya Kapoor",
+    "rollNo": "6",
+    "admissionNo": "SCH5-7A-06",
+    "studentId": "riya.7a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-5-cls-7a-07",
+    "schoolId": "sch-005",
+    "classId": "cls-7a",
+    "name": "Dev Reddy",
+    "rollNo": "7",
+    "admissionNo": "SCH5-7A-07",
+    "studentId": "dev.7a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-5-cls-7a-08",
+    "schoolId": "sch-005",
+    "classId": "cls-7a",
+    "name": "Aanya Iyer",
+    "rollNo": "8",
+    "admissionNo": "SCH5-7A-08",
+    "studentId": "aanya.7a08@sample-edu.org",
+    "password": "Learn2028#08"
+  },
+  {
+    "id": "stu-5-cls-8a-01",
+    "schoolId": "sch-005",
+    "classId": "cls-8a",
+    "name": "Yash Mehta",
+    "rollNo": "1",
+    "admissionNo": "SCH5-8A-01",
+    "studentId": "yash.8a01@sample-edu.org",
+    "password": "Learn2027#01"
+  },
+  {
+    "id": "stu-5-cls-8a-02",
+    "schoolId": "sch-005",
+    "classId": "cls-8a",
+    "name": "Mira Gupta",
+    "rollNo": "2",
+    "admissionNo": "SCH5-8A-02",
+    "studentId": "mira.8a02@sample-edu.org",
+    "password": "Learn2028#02"
+  },
+  {
+    "id": "stu-5-cls-8a-03",
+    "schoolId": "sch-005",
+    "classId": "cls-8a",
+    "name": "Nikhil Bose",
+    "rollNo": "3",
+    "admissionNo": "SCH5-8A-03",
+    "studentId": "nikhil.8a03@sample-edu.org",
+    "password": "Learn2026#03"
+  },
+  {
+    "id": "stu-5-cls-8a-04",
+    "schoolId": "sch-005",
+    "classId": "cls-8a",
+    "name": "Tara Joshi",
+    "rollNo": "4",
+    "admissionNo": "SCH5-8A-04",
+    "studentId": "tara.8a04@sample-edu.org",
+    "password": "Learn2027#04"
+  },
+  {
+    "id": "stu-5-cls-8a-05",
+    "schoolId": "sch-005",
+    "classId": "cls-8a",
+    "name": "Omkar Kapoor",
+    "rollNo": "5",
+    "admissionNo": "SCH5-8A-05",
+    "studentId": "omkar.8a05@sample-edu.org",
+    "password": "Learn2028#05"
+  },
+  {
+    "id": "stu-5-cls-8a-06",
+    "schoolId": "sch-005",
+    "classId": "cls-8a",
+    "name": "Sana Reddy",
+    "rollNo": "6",
+    "admissionNo": "SCH5-8A-06",
+    "studentId": "sana.8a06@sample-edu.org",
+    "password": "Learn2026#06"
+  },
+  {
+    "id": "stu-5-cls-8a-07",
+    "schoolId": "sch-005",
+    "classId": "cls-8a",
+    "name": "Vikram Iyer",
+    "rollNo": "7",
+    "admissionNo": "SCH5-8A-07",
+    "studentId": "vikram.8a07@sample-edu.org",
+    "password": "Learn2027#07"
+  },
+  {
+    "id": "stu-5-cls-8a-08",
+    "schoolId": "sch-005",
+    "classId": "cls-8a",
+    "name": "Leela Malhotra",
+    "rollNo": "8",
+    "admissionNo": "SCH5-8A-08",
+    "studentId": "leela.8a08@sample-edu.org",
+    "password": "Learn2028#08"
+  }
+]
