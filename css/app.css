@@ -2688,6 +2688,16 @@
   border-color: #7c3aed;
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
 }
+.studio-input.is-invalid,
+.studio-select.is-invalid {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(235, 16, 0, 0.14);
+}
+.student-consent-bar.is-invalid {
+  border-color: var(--color-primary);
+  background: #fef2f2;
+  box-shadow: 0 0 0 3px rgba(235, 16, 0, 0.12);
+}
 .student-consent-bar {
   display: flex;
   align-items: center;

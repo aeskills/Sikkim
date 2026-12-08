@@ -8,31 +8,33 @@ import { openModal } from './Modal.js';
 import { openVideoModal, VideoPlayer } from './VideoPlayer.js';
 import { toast } from './Toast.js';
 
-const STORAGE_KEY = 'portal_activity_studio_v1';
+const LEGACY_STORAGE_KEY = 'portal_activity_studio_v1';
 
-function loadDraft() {
-  try {
-    return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}') || {};
-  } catch {
-    return {};
-  }
-}
+const DEFAULT_ADOBE_PREFIXES = [
+  'https://express.adobe.com/',
+  'https://new.express.adobe.com/',
+  'https://go.adobe.com/',
+];
 
-function saveDraft(draft) {
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
-  } catch {}
-}
-
-function isValidHttpUrl(value) {
+function isValidAdobeExpressLink(value, prefixes = DEFAULT_ADOBE_PREFIXES) {
   const trimmed = String(value || '').trim();
   if (!trimmed) return false;
+  let parsed;
   try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    parsed = new URL(trimmed);
   } catch {
     return false;
   }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+
+  const list = Array.isArray(prefixes) && prefixes.length ? prefixes : DEFAULT_ADOBE_PREFIXES;
+  const lower = trimmed.toLowerCase();
+  const matchesPrefix = list.some((p) => lower.startsWith(String(p || '').trim().toLowerCase()));
+  if (!matchesPrefix) return false;
+
+  // Require an actual project/share path after the domain (not just the bare homepage)
+  const cleanPath = (parsed.pathname || '').replace(/\/+$/, '');
+  return cleanPath.length > 0;
 }
 
 function openImageLightbox(src, title, caption) {
@@ -259,9 +261,16 @@ function openCertificatePreview({ name, school, grade, section, studioCfg, brand
  */
 export function ActivityStudio(studioCfg, { standalone = true } = {}) {
   const cfg = getActiveConfig();
-  const draft = loadDraft();
-  if (!draft.links) draft.links = {};
-  if (!draft.submitted) draft.submitted = {};
+  // Always start completely clean on load / reload so shared devices never retain a previous student's details or links
+  try {
+    sessionStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch {}
+
+  const allowedPrefixes = Array.isArray(studioCfg.allowedLinkPrefixes) && studioCfg.allowedLinkPrefixes.length
+    ? studioCfg.allowedLinkPrefixes
+    : DEFAULT_ADOBE_PREFIXES;
+  const invalidLinkMsg = studioCfg.invalidLinkMessage
+    || 'Please paste a valid Adobe Express link starting with https://express.adobe.com/, https://new.express.adobe.com/, or https://go.adobe.com/.';
 
   const activities = Array.isArray(studioCfg.activities) ? studioCfg.activities : [];
 
@@ -282,15 +291,15 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
       : null);
 
   /* --------------------------------------------------------------------------
-   * 2. STUDENT DETAILS CARD
+   * 2. STUDENT DETAILS CARD (fresh & empty on every load/reload)
    * ----------------------------------------------------------------------- */
   const nameInput = h('input', {
     id: 'studio-student-name',
     type: 'text',
     class: 'studio-input has-leading-icon',
     placeholder: studioCfg.studentDetails?.namePlaceholder || 'Enter your full name (for certificate)',
-    value: draft.name || '',
-    autocomplete: 'name',
+    value: '',
+    autocomplete: 'off',
     required: true,
   });
 
@@ -299,8 +308,8 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
     type: 'text',
     class: 'studio-input has-leading-icon',
     placeholder: studioCfg.studentDetails?.schoolPlaceholder || 'e.g. Tashi Namgyal Academy, Gangtok',
-    value: draft.school || '',
-    autocomplete: 'organization',
+    value: '',
+    autocomplete: 'off',
     required: true,
   });
 
@@ -314,14 +323,15 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
     required: true,
   },
   h('option', { value: '' }, studioCfg.studentDetails?.gradePlaceholder || 'Select Grade / Class...'),
-  ...gradeOptions.map((g) => h('option', { value: g, selected: draft.grade === g ? 'selected' : null }, g)));
+  ...gradeOptions.map((g) => h('option', { value: g }, g)));
 
   const sectionInput = h('input', {
     id: 'studio-student-section',
     type: 'text',
     class: 'studio-input',
     placeholder: studioCfg.studentDetails?.sectionPlaceholder || 'e.g. A, B, C (optional)',
-    value: draft.section || '',
+    value: '',
+    autocomplete: 'off',
     maxlength: 12,
   });
 
@@ -329,21 +339,19 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
     id: 'studio-student-consent',
     type: 'checkbox',
     class: 'studio-checkbox',
-    checked: draft.consent ? 'checked' : null,
   });
 
-  const persistDetails = () => {
-    draft.name = nameInput.value;
-    draft.school = schoolInput.value;
-    draft.grade = gradeSelect.value;
-    draft.section = sectionInput.value;
-    draft.consent = consentCheckbox.checked;
-    saveDraft(draft);
-  };
+  const consentBar = h('label', { class: 'student-consent-bar', for: 'studio-student-consent' },
+    consentCheckbox,
+    h('span', null,
+      studioCfg.studentDetails?.consentText || 'I agree that my name will be used for my completion certificate.',
+      ' ',
+      h('span', { class: 'req-star' }, '*')));
 
-  [nameInput, schoolInput, sectionInput].forEach((inp) => inp.addEventListener('input', persistDetails));
-  gradeSelect.addEventListener('change', persistDetails);
-  consentCheckbox.addEventListener('change', persistDetails);
+  nameInput.addEventListener('input', () => nameInput.classList.remove('is-invalid'));
+  schoolInput.addEventListener('input', () => schoolInput.classList.remove('is-invalid'));
+  gradeSelect.addEventListener('change', () => gradeSelect.classList.remove('is-invalid'));
+  consentCheckbox.addEventListener('change', () => consentBar.classList.remove('is-invalid'));
 
   const detailsCard = h('div', { class: 'student-details-card' },
     h('div', { class: 'student-details-head' },
@@ -376,12 +384,7 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
       h('div', { class: 'studio-field' },
         h('label', { class: 'studio-label', for: 'studio-student-section' }, 'Section'),
         sectionInput)),
-    h('label', { class: 'student-consent-bar', for: 'studio-student-consent' },
-      consentCheckbox,
-      h('span', null,
-        studioCfg.studentDetails?.consentText || 'I agree that my name will be used for my completion certificate.',
-        ' ',
-        h('span', { class: 'req-star' }, '*'))));
+    consentBar);
 
   /* --------------------------------------------------------------------------
    * 3. ACTIVITY CARDS (1, 2, 3)
@@ -442,42 +445,77 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
         : null);
   }
 
+  function resetStudioForm() {
+    nameInput.value = '';
+    schoolInput.value = '';
+    gradeSelect.value = '';
+    sectionInput.value = '';
+    consentCheckbox.checked = false;
+    nameInput.classList.remove('is-invalid');
+    schoolInput.classList.remove('is-invalid');
+    gradeSelect.classList.remove('is-invalid');
+    consentBar.classList.remove('is-invalid');
+    certFeedback.hidden = true;
+    certFeedback.textContent = '';
+
+    for (const ref of submitRefs.values()) {
+      ref.input.value = '';
+      ref.input.classList.remove('is-invalid');
+      ref.syncSubmitted(false);
+    }
+    try {
+      sessionStorage.removeItem(LEGACY_STORAGE_KEY);
+    } catch {}
+  }
+
   function handleGetCertificate() {
     certFeedback.hidden = true;
+    nameInput.classList.remove('is-invalid');
+    schoolInput.classList.remove('is-invalid');
+    gradeSelect.classList.remove('is-invalid');
+    consentBar.classList.remove('is-invalid');
+
     const name = nameInput.value.trim();
     const school = schoolInput.value.trim();
     const grade = gradeSelect.value.trim();
     const section = sectionInput.value.trim();
 
-    if (!name) {
-      showCertError('Please enter the Name of the Student above first.', nameInput);
-      return;
+    const issues = [];
+    let firstInvalidEl = null;
+    const recordIssue = (msg, el, invalidTarget = el) => {
+      issues.push(msg);
+      if (invalidTarget) invalidTarget.classList.add('is-invalid');
+      if (!firstInvalidEl && el) firstInvalidEl = el;
+    };
+
+    if (!name) recordIssue('Name of the Student', nameInput);
+    if (!school) recordIssue('Name of the School', schoolInput);
+    if (!grade) recordIssue('Grade / Class', gradeSelect);
+    if (!consentCheckbox.checked) recordIssue('Certificate agreement checkbox', consentCheckbox, consentBar);
+
+    // Validate all 3 activity links together (works even if student pasted links directly without clicking individual Submit buttons)
+    for (const act of activities) {
+      const ref = submitRefs.get(act.id);
+      if (!ref) continue;
+      ref.input.classList.remove('is-invalid');
+      const val = ref.input.value.trim();
+      if (!val) {
+        recordIssue(`Activity ${act.number} Adobe Express link`, ref.input);
+      } else if (!isValidAdobeExpressLink(val, allowedPrefixes)) {
+        recordIssue(`a valid Adobe Express link for Activity ${act.number}`, ref.input);
+      } else {
+        ref.syncSubmitted(true);
+      }
     }
-    if (!school) {
-      showCertError('Please enter the Name of the School above first.', schoolInput);
-      return;
-    }
-    if (!grade) {
-      showCertError('Please select your Grade / Class above first.', gradeSelect);
-      return;
-    }
-    if (!consentCheckbox.checked) {
-      showCertError('Please tick the agreement checkbox under Student Details.', consentCheckbox);
+
+    if (issues.length) {
+      const msg = issues.length === 1
+        ? `Please enter ${issues[0]} to get your certificate.`
+        : `Please complete all required fields before getting your certificate: ${issues.join(', ')}.`;
+      showCertError(msg, firstInvalidEl);
       return;
     }
 
-    for (const act of activities) {
-      const ref = submitRefs.get(act.id);
-      const val = ref?.input?.value?.trim() || '';
-      if (!isValidHttpUrl(val)) {
-        showCertError(`Please paste and submit a valid Adobe Express link for Activity ${act.number}.`, ref?.input);
-        return;
-      }
-      draft.links[act.id] = val;
-      draft.submitted[act.id] = true;
-      ref?.syncSubmitted?.(true);
-    }
-    saveDraft(draft);
     trackEvent('certificate_claim', { section: 'student', grade });
     openCertificatePreview({
       name,
@@ -487,6 +525,9 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
       studioCfg,
       brandName: cfg.brand.appName,
     });
+
+    // Clean up all form details & pasted links immediately after certificate generation so the next student gets a fresh form
+    resetStudioForm();
   }
 
   function showCertError(msg, focusEl) {
@@ -560,51 +601,51 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
         }, icon('play', { size: 13 }), act.tutorialButtonLabel)
         : null);
 
-    // Link submission box at the bottom of the card
+    // Link submission box at the bottom of the card (always empty on load/reload)
     const inputId = `activity-link-${act.id}`;
+    let isSaved = false;
     const linkInput = h('input', {
       id: inputId,
       type: 'url',
       class: 'activity-link-input',
       placeholder: act.submitPlaceholder || 'https://new.express.adobe.com/...',
-      value: draft.links[act.id] || '',
+      value: '',
       autocomplete: 'off',
     });
 
-    const submitStatus = h('span', { class: 'activity-submit-status', hidden: !draft.submitted[act.id] },
+    const submitStatus = h('span', { class: 'activity-submit-status', hidden: true },
       icon('check-circle', { size: 14 }), ' Saved');
 
     const submitBtn = h('button', {
       type: 'button',
-      class: `btn btn-primary activity-submit-btn ${draft.submitted[act.id] ? 'is-saved' : ''}`.trim(),
-    }, icon(draft.submitted[act.id] ? 'check' : 'link', { size: 15 }),
-    h('span', null, draft.submitted[act.id] ? 'Saved' : 'Submit'));
+      class: 'btn btn-primary activity-submit-btn',
+    }, icon('link', { size: 15 }),
+    h('span', null, 'Submit'));
 
     const syncSubmitted = (saved) => {
-      submitBtn.classList.toggle('is-saved', saved);
+      isSaved = Boolean(saved);
+      submitBtn.classList.toggle('is-saved', isSaved);
       submitBtn.replaceChildren(
-        icon(saved ? 'check' : 'link', { size: 15 }),
-        h('span', null, saved ? 'Saved' : 'Submit'),
+        icon(isSaved ? 'check' : 'link', { size: 15 }),
+        h('span', null, isSaved ? 'Saved' : 'Submit'),
       );
-      submitStatus.hidden = !saved;
+      submitStatus.hidden = !isSaved;
     };
 
     const doSubmitLink = () => {
       const val = linkInput.value.trim();
-      if (!isValidHttpUrl(val)) {
+      if (!isValidAdobeExpressLink(val, allowedPrefixes)) {
         linkInput.classList.add('is-invalid');
-        toast('Please paste a valid Adobe Express share link starting with https://', { type: 'error' });
+        syncSubmitted(false);
+        toast(invalidLinkMsg, { type: 'error' });
         linkInput.focus();
         return;
       }
       linkInput.classList.remove('is-invalid');
-      draft.links[act.id] = val;
-      draft.submitted[act.id] = true;
-      saveDraft(draft);
       syncSubmitted(true);
       certFeedback.hidden = true;
       trackEvent('activity_link_submit', { activity: act.id, section: 'student' });
-      toast(`Activity ${act.number} link saved!`, { type: 'success' });
+      toast(`Activity ${act.number} link verified & saved!`, { type: 'success' });
     };
 
     submitBtn.addEventListener('click', doSubmitLink);
@@ -616,12 +657,7 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
     });
     linkInput.addEventListener('input', () => {
       linkInput.classList.remove('is-invalid');
-      draft.links[act.id] = linkInput.value;
-      if (draft.submitted[act.id]) {
-        draft.submitted[act.id] = false;
-        syncSubmitted(false);
-      }
-      saveDraft(draft);
+      if (isSaved) syncSubmitted(false);
     });
 
     submitRefs.set(act.id, { input: linkInput, syncSubmitted });

@@ -139,6 +139,11 @@ export default {
       certificateSummary:
         'For successfully completing all three Sikkim X Adobe Express for Education creative activities: Make a Comic Strip, Generate an Image of Sikkim, and Animate a Character.',
       certificateButtonLabel: 'Get Certificate',
+      allowedLinkPrefixes: [
+        'https://express.adobe.com/',
+        'https://new.express.adobe.com/',
+        'https://go.adobe.com/',
+      ],
 
       studentDetails: {
         heading: 'Sikkim X Adobe Express for Education — Student Details',
