@@ -7,6 +7,7 @@ import { withX } from '../utils/brand.js';
 import { openModal } from './Modal.js';
 import { openVideoModal, VideoPlayer } from './VideoPlayer.js';
 import { toast } from './Toast.js';
+import { submitActivityResponse, markCertificateDownloaded } from '../services/activityResponseService.js';
 
 const LEGACY_STORAGE_KEY = 'portal_activity_studio_v1';
 
@@ -186,14 +187,36 @@ function downloadCertificatePng({ name, school, classText, issuedDate, certId, s
   return true;
 }
 
-function openCertificatePreview({ name, school, grade, section, studioCfg, brandName }) {
+function openCertificatePreview({
+  submissionId,
+  name,
+  school,
+  grade,
+  section,
+  link1,
+  studioCfg,
+  brandName,
+}) {
   const today = new Date().toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   });
   const classText = [grade, section ? `Section ${section}` : ''].filter(Boolean).join(' • ');
-  const certId = `SKM-DCAIS-${String(Date.now()).slice(-6)}`;
+  const certId = submissionId || `SKM-DCAIS-${String(Date.now()).slice(-6)}`;
+  let downloadRecorded = false;
+
+  const recordDownload = (downloadType) => {
+    if (downloadRecorded) return;
+    downloadRecorded = true;
+    markCertificateDownloaded({
+      submissionId: certId,
+      name,
+      school,
+      link1,
+      downloadType,
+    }).catch(() => {});
+  };
 
   openModal({
     title: 'DCAIS Certificate Ready',
@@ -233,13 +256,19 @@ function openCertificatePreview({ name, school, grade, section, studioCfg, brand
               studioCfg,
               brandName,
             });
-            if (ok) toast('DCAIS Certificate downloaded!', { type: 'success' });
+            if (ok) {
+              recordDownload('PNG');
+              toast('DCAIS Certificate downloaded!', { type: 'success' });
+            }
           },
         }, icon('trophy', { size: 16 }), 'Download Certificate (PNG)'),
         h('button', {
           type: 'button',
           class: 'btn btn-secondary btn-pill',
-          onClick: () => window.print(),
+          onClick: () => {
+            recordDownload('PDF');
+            window.print();
+          },
         }, 'Print / Save PDF'),
         h('button', {
           type: 'button',
@@ -494,11 +523,13 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
     if (!consentCheckbox.checked) recordIssue('Certificate agreement checkbox', consentCheckbox, consentBar);
 
     // Validate all 3 activity links together (works even if student pasted links directly without clicking individual Submit buttons)
+    const linksByIndex = [];
     for (const act of activities) {
       const ref = submitRefs.get(act.id);
       if (!ref) continue;
       ref.input.classList.remove('is-invalid');
       const val = ref.input.value.trim();
+      linksByIndex.push(val);
       if (!val) {
         recordIssue(`Activity ${act.number} Adobe Express link`, ref.input);
       } else if (!isValidAdobeExpressLink(val, allowedPrefixes)) {
@@ -516,12 +547,34 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
       return;
     }
 
+    const submissionId = `SKM-DCAIS-${String(Date.now()).slice(-6)}`;
+    const link1 = linksByIndex[0] || '';
+    const link2 = linksByIndex[1] || '';
+    const link3 = linksByIndex[2] || '';
+
     trackEvent('certificate_claim', { section: 'student', grade });
-    openCertificatePreview({
+
+    // Record student submission row to Google Sheets (non-blocking; preserves A–J columns)
+    submitActivityResponse({
+      submissionId,
       name,
       school,
       grade,
       section,
+      link1,
+      link2,
+      link3,
+      agreed: true,
+      certificateDownloaded: false,
+    }).catch(() => {});
+
+    openCertificatePreview({
+      submissionId,
+      name,
+      school,
+      grade,
+      section,
+      link1,
       studioCfg,
       brandName: cfg.brand.appName,
     });

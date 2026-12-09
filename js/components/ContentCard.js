@@ -21,10 +21,10 @@ export function ContentCard(card = {}, { section = 'student', featured = false }
   const img = h('img', {
     src: thumbnail,
     alt: thumbnailAlt,
-    loading: 'lazy',
-    decoding: 'async',
-    width: 640,
-    height: 360,
+    loading: featured ? 'eager' : 'lazy',
+    decoding: featured ? 'sync' : 'async',
+    width: card.thumbnailWidth || 640,
+    height: card.thumbnailHeight || 360,
   });
 
   img.addEventListener('error', () => {
@@ -42,7 +42,10 @@ export function ContentCard(card = {}, { section = 'student', featured = false }
       rel: 'noopener noreferrer',
       onClick,
     },
-    h('div', { class: 'featured-thumb' }, img),
+    h('div', {
+      class: 'featured-thumb',
+      style: card.thumbnailAspect ? { aspectRatio: card.thumbnailAspect } : null,
+    }, img),
     h('div', { class: 'featured-body' },
       badge ? h('span', { class: 'hero-badge featured-badge' }, badge) : null,
       h('h3', { class: 'featured-title' }, title),

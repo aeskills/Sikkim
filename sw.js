@@ -7,7 +7,7 @@
  * ============================================================================
  */
 
-const CACHE_NAME = 'edu-portal-shell-v1.2.0';
+const CACHE_NAME = 'edu-portal-shell-v1.3.0';
 
 const PRECACHE_ASSETS = [
   './',
@@ -38,6 +38,7 @@ const PRECACHE_ASSETS = [
   './js/components/SearchableSelect.js',
   './js/components/YoutubePromoModal.js',
   './js/components/ActivityStudio.js',
+  './js/services/activityResponseService.js',
 ];
 
 /**

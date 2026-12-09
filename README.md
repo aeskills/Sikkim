@@ -260,6 +260,16 @@ credentials: {
 
 > **Security Note:** The service worker (`sw.js`) explicitly excludes `/data/`, `script.google.com`, and all `action=get*` credential requests from caching. Always enforce server-side rate limiting in Apps Script as well.
 
+#### Student Activity Responses & Certificate Tracking Sheet
+
+If using `student.activityStudio` to collect activity links and certificate completions:
+
+1. Create a Google Sheet with columns **A–J**:
+   `Timestamp` | `Name of the Student` | `Name of the School` | `Grade / Class` | `Section` | `Activity 1: Comic Strip Link` | `Activity 2: Generated Image Link` | `Activity 3: Animated Character Link` | `Agreed for Certificate` | `Certificate Downloaded`
+2. Open **Extensions → Apps Script** in that sheet and paste the contents of [`apps-script/student-activity-responses.gs`](apps-script/student-activity-responses.gs).
+3. Run `setupSheet` once (if starting from an empty sheet), then click **Deploy → New deployment → Web app** (`Execute as: Me`, `Who has access: Anyone`).
+4. Paste the Web App `/exec` URL into `student.activityStudio.sheetsEndpoint` in your tenant config (`config/tenants/<slug>.js`).
+
 ---
 
 ### 7. Deploy to GitHub Pages

@@ -139,6 +139,8 @@ export default {
       certificateSummary:
         'For successfully completing all three Sikkim X Adobe Express for Education creative activities: Make a Comic Strip, Generate an Image of Sikkim, and Animate a Character.',
       certificateButtonLabel: 'Get Certificate',
+      /** Live Google Apps Script Web App (/exec) URL logging Columns A–J to Google Sheets. */
+      sheetsEndpoint: 'https://script.google.com/macros/s/AKfycbyvVP7cFbU4SegY9Emul-lKPbXGJ6ywkJgMLpJ4BDfgwnR-FTyDVu-H2lyAUgFZq926/exec',
       allowedLinkPrefixes: [
         'https://express.adobe.com/',
         'https://new.express.adobe.com/',
@@ -415,8 +417,11 @@ export default {
         title: 'Elevate your teaching practice in Sikkim with structured, certified learning.',
         description:
           'The CPD Foundation Program is a structured professional development course designed to help Sikkim educators bring digital creativity into their teaching through guided lessons, interactive assessments, and applied projects.',
-        thumbnail: 'assets/tenants/sikkim/thumb-cpd.svg',
+        thumbnail: 'assets/tenants/sikkim/thumb-cpd.jpg',
         thumbnailAlt: 'Sikkim Educator CPD Portal preview',
+        thumbnailWidth: 1024,
+        thumbnailHeight: 526,
+        thumbnailAspect: '1024 / 526',
         link: 'https://aeskills.github.io/CPD/?/sikkim',
         buttonLabel: 'Open CPD Portal',
         badge: '',
