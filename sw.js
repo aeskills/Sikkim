@@ -7,7 +7,7 @@
  * ============================================================================
  */
 
-const CACHE_NAME = 'edu-portal-shell-v1.3.0';
+const CACHE_NAME = 'edu-portal-shell-v1.4.0';
 
 const PRECACHE_ASSETS = [
   './',

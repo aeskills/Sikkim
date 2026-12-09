@@ -134,18 +134,22 @@ export default {
       subtitle:
         'Hello, young creators of Sikkim! Sikkim is full of stories: our rivers, forests, farms, towns and people. Complete all three Adobe Express activities, add each creation link in its activity box, and submit to download your certificate.',
       validityLabel: 'Sikkim DCAIS Challenge • Complete All 3 Activities',
-      certificateKicker: 'DCAIS CERTIFICATE OF COMPLETION',
-      certificateTitle: 'DCAIS Certificate',
-      certificateSummary:
-        'For successfully completing all three Sikkim X Adobe Express for Education creative activities: Make a Comic Strip, Generate an Image of Sikkim, and Animate a Character.',
+      certificateKicker: 'Adobe Express for Education',
+      certificateProgramSubtitle: 'Creative Activity',
+      certificateTitle: 'Certificate of Participation',
+      certificateIntroLine: 'This is presented to',
+      certificateBodyLine1: 'for actively participating in the Adobe Express for Education Creative Activity',
+      certificateBodyLine2: 'and demonstrating creativity and innovative use of the platform.',
       certificateButtonLabel: 'Get Certificate',
       /** Live Google Apps Script Web App (/exec) URL logging Columns A–J to Google Sheets. */
       sheetsEndpoint: 'https://script.google.com/macros/s/AKfycbyvVP7cFbU4SegY9Emul-lKPbXGJ6ywkJgMLpJ4BDfgwnR-FTyDVu-H2lyAUgFZq926/exec',
       allowedLinkPrefixes: [
-        'https://express.adobe.com/',
-        'https://new.express.adobe.com/',
         'https://go.adobe.com/',
+        'https://new.express.adobe.com/',
+        'https://express.adobe.com/',
       ],
+      invalidLinkMessage:
+        'Only Adobe Express links starting with https://go.adobe.com/, https://new.express.adobe.com/, or https://express.adobe.com/ are allowed.',
 
       studentDetails: {
         heading: 'Sikkim X Adobe Express for Education — Student Details',

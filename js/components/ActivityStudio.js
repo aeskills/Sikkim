@@ -12,30 +12,82 @@ import { submitActivityResponse, markCertificateDownloaded } from '../services/a
 const LEGACY_STORAGE_KEY = 'portal_activity_studio_v1';
 
 const DEFAULT_ADOBE_PREFIXES = [
-  'https://express.adobe.com/',
-  'https://new.express.adobe.com/',
   'https://go.adobe.com/',
+  'https://new.express.adobe.com/',
+  'https://express.adobe.com/',
 ];
 
-function isValidAdobeExpressLink(value, prefixes = DEFAULT_ADOBE_PREFIXES) {
+function formatPrefixList(prefixes = DEFAULT_ADOBE_PREFIXES) {
+  return (Array.isArray(prefixes) && prefixes.length ? prefixes : DEFAULT_ADOBE_PREFIXES).join(', ');
+}
+
+function validateAdobeExpressLink(value, prefixes = DEFAULT_ADOBE_PREFIXES) {
   const trimmed = String(value || '').trim();
-  if (!trimmed) return false;
+  if (!trimmed) {
+    return { valid: false, reason: 'empty', message: '' };
+  }
+  if (/\s/.test(trimmed)) {
+    return {
+      valid: false,
+      reason: 'whitespace',
+      message: 'Link cannot contain spaces. Paste the complete Adobe Express URL only.',
+    };
+  }
+
   let parsed;
   try {
     parsed = new URL(trimmed);
   } catch {
-    return false;
+    return {
+      valid: false,
+      reason: 'malformed',
+      message: `Invalid URL. Must start with ${formatPrefixList(prefixes)}.`,
+    };
   }
-  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+    return {
+      valid: false,
+      reason: 'prefix',
+      message: `Other links are not allowed. Link must start with ${formatPrefixList(prefixes)}.`,
+    };
+  }
 
   const list = Array.isArray(prefixes) && prefixes.length ? prefixes : DEFAULT_ADOBE_PREFIXES;
   const lower = trimmed.toLowerCase();
-  const matchesPrefix = list.some((p) => lower.startsWith(String(p || '').trim().toLowerCase()));
-  if (!matchesPrefix) return false;
+  const originSlash = `${parsed.origin.toLowerCase()}/`;
+  const matchedPrefix = list.find((p) => {
+    const cleanP = String(p || '').trim().toLowerCase();
+    return cleanP && lower.startsWith(cleanP) && originSlash === cleanP;
+  });
 
-  // Require an actual project/share path after the domain (not just the bare homepage)
+  if (!matchedPrefix) {
+    return {
+      valid: false,
+      reason: 'prefix',
+      message: `Other links are not allowed. Link must start with ${formatPrefixList(prefixes)}.`,
+    };
+  }
+
   const cleanPath = (parsed.pathname || '').replace(/\/+$/, '');
-  return cleanPath.length > 0;
+  if (!cleanPath || /^\/?\.{2,}$/.test(cleanPath) || cleanPath.length < 2) {
+    return {
+      valid: false,
+      reason: 'incomplete',
+      message: 'Please paste your full shared Adobe Express project link (not just the homepage).',
+    };
+  }
+
+  return {
+    valid: true,
+    normalized: trimmed,
+    reason: 'ok',
+    message: '✓ Valid Adobe Express link verified',
+  };
+}
+
+function isValidAdobeExpressLink(value, prefixes = DEFAULT_ADOBE_PREFIXES) {
+  return validateAdobeExpressLink(value, prefixes).valid;
 }
 
 function openImageLightbox(src, title, caption) {
@@ -51,135 +103,253 @@ function openImageLightbox(src, title, caption) {
   });
 }
 
-function downloadCertificatePng({ name, school, classText, issuedDate, certId, studioCfg, brandName }) {
+function formatCertificateAffiliation(school, grade, section) {
+  const cleanSchool = String(school || '').trim();
+  const cleanGrade = String(grade || '').trim();
+  const cleanSection = String(section || '').trim();
+  const gradePart = cleanGrade && cleanSection
+    ? `${cleanGrade}-${cleanSection}`
+    : cleanGrade || cleanSection;
+  return [cleanSchool, gradePart].filter(Boolean).join(', ');
+}
+
+function createBannerDecorSvg() {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = `<svg class="cert-banner-svg" viewBox="0 0 1024 180" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="certTopGrad" x1="0" y1="0" x2="1024" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fc0063"/>
+        <stop offset="22%" stop-color="#ff006e"/>
+        <stop offset="27%" stop-color="#ff2e00"/>
+        <stop offset="44%" stop-color="#ffa300"/>
+        <stop offset="60%" stop-color="#f6ef00"/>
+        <stop offset="78%" stop-color="#9bff00"/>
+        <stop offset="92%" stop-color="#40fa00"/>
+        <stop offset="100%" stop-color="#01f700"/>
+      </linearGradient>
+      <radialGradient id="certTopFold" cx="25%" cy="48%" r="32%">
+        <stop offset="0%" stop-color="#ff004e" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#ff006a" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#ff006a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1024" height="180" fill="url(#certTopGrad)"/>
+    <path d="M0 0 H245 Q282 88 242 180 H0 Z" fill="#ff0078" opacity="0.24"/>
+    <ellipse cx="262" cy="86" rx="115" ry="120" fill="url(#certTopFold)"/>
+    <!-- Subtle Adobe Express Pencil & Ribbon Flourish (top right) -->
+    <g fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Outer upward flourishes -->
+      <path d="M876 108 C862 62 830 34 804 54 C788 66 800 92 820 82 C836 74 834 40 826 0"/>
+      <path d="M908 108 C924 66 958 56 976 32 C986 18 982 4 974 0"/>
+      <path d="M892 108 C892 52 886 20 872 0"/>
+      <!-- Pencil nib -->
+      <path d="M874 108 L910 108 L898 135 L892 147 L886 135 Z"/>
+      <line x1="892" y1="108" x2="892" y2="147"/>
+      <line x1="886" y1="135" x2="898" y2="135"/>
+      <!-- Ground horizontal lines under pencil -->
+      <line x1="842" y1="158" x2="942" y2="158"/>
+      <line x1="858" y1="164" x2="926" y2="164"/>
+      <line x1="874" y1="170" x2="910" y2="170"/>
+    </g>
+  </svg>`;
+  return tpl.content.firstElementChild;
+}
+
+async function downloadCertificatePng({ name, schoolLine, issuedDate, studioCfg }) {
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+  } catch {}
+
+  const W = 1600;
+  const H = 986; // exact 1024:631 aspect ratio
+  const s = W / 1024;
   const canvas = document.createElement('canvas');
-  canvas.width = 1600;
-  canvas.height = 1130;
+  canvas.width = W;
+  canvas.height = H;
   const ctx = canvas.getContext('2d');
   if (!ctx) return false;
 
-  // Soft parchment/aurora background
-  const bg = ctx.createLinearGradient(0, 0, 1600, 1130);
-  bg.addColorStop(0, '#fffaf5');
-  bg.addColorStop(0.5, '#fcf8ff');
-  bg.addColorStop(1, '#f0f9ff');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1600, 1130);
+  const topH = 180 * s;
+  const botY = 521 * s;
+  const botH = H - botY;
 
-  // Outer gradient border
-  const borderGrad = ctx.createLinearGradient(0, 0, 1600, 1130);
-  borderGrad.addColorStop(0, '#eb1000');
-  borderGrad.addColorStop(0.5, '#d91670');
-  borderGrad.addColorStop(1, '#7c3aed');
-  ctx.strokeStyle = borderGrad;
-  ctx.lineWidth = 18;
-  ctx.strokeRect(36, 36, 1528, 1058);
-
-  // Inner white sheet + dashed accent border
+  // Clean white canvas base
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(68, 68, 1464, 994);
-  ctx.strokeStyle = 'rgba(124, 58, 237, 0.35)';
-  ctx.lineWidth = 3;
-  ctx.setLineDash([12, 8]);
-  ctx.strokeRect(86, 86, 1428, 958);
-  ctx.setLineDash([]);
+  ctx.fillRect(0, 0, W, H);
 
-  // Top gradient ribbon
-  ctx.fillStyle = borderGrad;
-  ctx.fillRect(86, 86, 1428, 14);
+  // 1. TOP GRADIENT BANNER
+  const topGrad = ctx.createLinearGradient(0, 0, W, 0);
+  topGrad.addColorStop(0.0, '#fc0063');
+  topGrad.addColorStop(0.22, '#ff006e');
+  topGrad.addColorStop(0.27, '#ff2e00');
+  topGrad.addColorStop(0.44, '#ffa300');
+  topGrad.addColorStop(0.60, '#f6ef00');
+  topGrad.addColorStop(0.78, '#9bff00');
+  topGrad.addColorStop(0.92, '#40fa00');
+  topGrad.addColorStop(1.0, '#01f700');
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, W, topH);
 
-  // Brand header
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#0f172a';
-  ctx.font = '800 32px "Space Grotesk", "Inter", sans-serif';
-  ctx.fillText(brandName || 'Sikkim X Adobe Express for Education', 800, 195);
-
-  // Kicker pill
-  ctx.fillStyle = '#7c3aed';
-  ctx.font = '700 22px "JetBrains Mono", monospace';
-  ctx.fillText(studioCfg.certificateKicker || 'DCAIS CERTIFICATE OF COMPLETION', 800, 255);
-
-  // Divider accent
-  ctx.fillStyle = borderGrad;
-  ctx.fillRect(650, 282, 300, 5);
-
-  // Presented to
-  ctx.fillStyle = '#64748b';
-  ctx.font = '500 26px "Inter", sans-serif';
-  ctx.fillText('This certificate is proudly presented to', 800, 365);
-
-  // Student Name
-  ctx.fillStyle = '#0f172a';
-  ctx.font = '800 72px "Space Grotesk", "Inter", sans-serif';
-  ctx.fillText(name, 800, 468, 1300);
-
-  // School & Grade
-  ctx.fillStyle = '#4f46e5';
-  ctx.font = '700 30px "Plus Jakarta Sans", "Inter", sans-serif';
-  ctx.fillText([school, classText].filter(Boolean).join('  •  '), 800, 535, 1300);
-
-  // Summary wrapped nicely
-  ctx.fillStyle = '#334155';
-  ctx.font = '500 25px "Inter", sans-serif';
-  const summary = studioCfg.certificateSummary
-    || 'For successfully completing all three Sikkim X Adobe Express for Education creative activities.';
-  const words = summary.split(/\s+/);
-  const lines = [];
-  let current = '';
-  for (const w of words) {
-    const test = current ? `${current} ${w}` : w;
-    if (ctx.measureText(test).width > 1100) {
-      lines.push(current);
-      current = w;
-    } else {
-      current = test;
-    }
-  }
-  if (current) lines.push(current);
-  lines.slice(0, 4).forEach((ln, idx) => {
-    ctx.fillText(ln, 800, 625 + idx * 40);
-  });
-
-  // 3 Completed Activities badges
-  const badges = ['✓ Make a Comic Strip', '✓ Generate an Image of Sikkim', '✓ Animate a Character'];
-  const badgeY = 815;
-  ctx.font = '700 20px "Inter", sans-serif';
-  const positions = [395, 800, 1205];
-  badges.forEach((label, idx) => {
-    const cx = positions[idx];
-    const w = 360;
-    const x = cx - w / 2;
-    ctx.fillStyle = '#f5f3ff';
-    ctx.strokeStyle = 'rgba(124, 58, 237, 0.35)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(x, badgeY - 28, w, 52, 26);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#4f46e5';
-    ctx.fillText(label, cx, badgeY + 5);
-  });
-
-  // Footer divider + metadata
-  ctx.strokeStyle = '#e2e8f0';
-  ctx.lineWidth = 2;
+  // Curved magenta fold sheen matching reference banner
+  ctx.save();
   ctx.beginPath();
-  ctx.moveTo(150, 915);
-  ctx.lineTo(1450, 915);
+  ctx.rect(0, 0, W, topH);
+  ctx.clip();
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(245 * s, 0);
+  ctx.quadraticCurveTo(282 * s, 88 * s, 242 * s, topH);
+  ctx.lineTo(0, topH);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(255, 0, 120, 0.24)';
+  ctx.fill();
+
+  const foldGlow = ctx.createRadialGradient(262 * s, 86 * s, 8 * s, 262 * s, 86 * s, 140 * s);
+  foldGlow.addColorStop(0, 'rgba(255, 0, 78, 0.55)');
+  foldGlow.addColorStop(0.55, 'rgba(255, 0, 106, 0.16)');
+  foldGlow.addColorStop(1, 'rgba(255, 0, 106, 0)');
+  ctx.fillStyle = foldGlow;
+  ctx.fillRect(100 * s, 0, 320 * s, topH);
+
+  // Top-right white line-art pencil & flourishes
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.lineWidth = 1.65 * s;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  ctx.beginPath();
+  ctx.moveTo(876 * s, 108 * s);
+  ctx.bezierCurveTo(862 * s, 62 * s, 830 * s, 34 * s, 804 * s, 54 * s);
+  ctx.bezierCurveTo(788 * s, 66 * s, 800 * s, 92 * s, 820 * s, 82 * s);
+  ctx.bezierCurveTo(836 * s, 74 * s, 834 * s, 40 * s, 826 * s, 0);
   ctx.stroke();
 
-  ctx.font = '600 20px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#64748b';
+  ctx.beginPath();
+  ctx.moveTo(908 * s, 108 * s);
+  ctx.bezierCurveTo(924 * s, 66 * s, 958 * s, 56 * s, 976 * s, 32 * s);
+  ctx.bezierCurveTo(986 * s, 18 * s, 982 * s, 4 * s, 974 * s, 0);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(892 * s, 108 * s);
+  ctx.bezierCurveTo(892 * s, 52 * s, 886 * s, 20 * s, 872 * s, 0);
+  ctx.stroke();
+
+  // Pencil nib & tip
+  ctx.beginPath();
+  ctx.moveTo(874 * s, 108 * s);
+  ctx.lineTo(910 * s, 108 * s);
+  ctx.lineTo(898 * s, 135 * s);
+  ctx.lineTo(892 * s, 147 * s);
+  ctx.lineTo(886 * s, 135 * s);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(892 * s, 108 * s);
+  ctx.lineTo(892 * s, 147 * s);
+  ctx.moveTo(886 * s, 135 * s);
+  ctx.lineTo(898 * s, 135 * s);
+  ctx.moveTo(842 * s, 158 * s);
+  ctx.lineTo(942 * s, 158 * s);
+  ctx.moveTo(858 * s, 164 * s);
+  ctx.lineTo(926 * s, 164 * s);
+  ctx.moveTo(874 * s, 170 * s);
+  ctx.lineTo(910 * s, 170 * s);
+  ctx.stroke();
+  ctx.restore();
+
+  // Top-left dark mark ("Adobe Express / for Education")
   ctx.textAlign = 'left';
-  ctx.fillText(`Issued: ${issuedDate}`, 160, 968);
+  ctx.fillStyle = '#0f0e17';
+  ctx.font = `800 ${Math.round(19 * s)}px "Plus Jakarta Sans", "Inter", sans-serif`;
+  ctx.fillText('Adobe Express', 46 * s, 36 * s);
+  ctx.fillText('for Education', 46 * s, 58 * s);
+
+  // Center banner title ("Adobe Express for Education / Creative Activity")
+  ctx.save();
   ctx.textAlign = 'center';
-  ctx.fillText(studioCfg.certificateTitle || 'DCAIS Certificate', 800, 968);
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.24)';
+  ctx.shadowBlur = 7 * s;
+  ctx.shadowOffsetY = 2 * s;
+  ctx.font = `800 ${Math.round(33 * s)}px "Poppins", "Plus Jakarta Sans", sans-serif`;
+  ctx.fillText(studioCfg.certificateKicker || 'Adobe Express for Education', W / 2, 74 * s);
+  ctx.fillText(studioCfg.certificateProgramSubtitle || 'Creative Activity', W / 2, 118 * s);
+  ctx.restore();
+
+  // 2. MIDDLE WHITE CERTIFICATE BODY
+  ctx.textAlign = 'center';
+
+  // "Certificate of Participation"
+  ctx.fillStyle = '#151128';
+  ctx.font = `800 ${Math.round(41 * s)}px "Poppins", "Space Grotesk", sans-serif`;
+  ctx.fillText(studioCfg.certificateTitle || 'Certificate of Participation', W / 2, 260 * s);
+
+  // "This is presented to"
+  ctx.fillStyle = '#1f1a33';
+  ctx.font = `700 ${Math.round(18.5 * s)}px "Inter", sans-serif`;
+  ctx.fillText(studioCfg.certificateIntroLine || 'This is presented to', W / 2, 302 * s);
+
+  // Student Name in bold italic serif (#231042)
+  ctx.fillStyle = '#231042';
+  ctx.font = `italic 700 ${Math.round(35 * s)}px "Lora", "Georgia", serif`;
+  ctx.fillText(name, W / 2, 355 * s, 680 * s);
+
+  // Horizontal underline directly beneath Student Name
+  ctx.strokeStyle = '#332b45';
+  ctx.lineWidth = 1.6 * s;
+  ctx.beginPath();
+  ctx.moveTo(278 * s, 376 * s);
+  ctx.lineTo(746 * s, 376 * s);
+  ctx.stroke();
+
+  // School, Grade-Section line
+  ctx.fillStyle = '#3b364f';
+  ctx.font = `500 ${Math.round(17 * s)}px "Inter", sans-serif`;
+  ctx.fillText(schoolLine, W / 2, 412 * s, 780 * s);
+
+  // Participation statement (2 crisp centered lines)
+  ctx.fillStyle = '#1f1a33';
+  ctx.font = `500 ${Math.round(16 * s)}px "Inter", sans-serif`;
+  ctx.fillText(
+    studioCfg.certificateBodyLine1
+    || 'for actively participating in the Adobe Express for Education Creative Activity',
+    W / 2,
+    460 * s,
+    900 * s,
+  );
+  ctx.fillText(
+    studioCfg.certificateBodyLine2
+    || 'and demonstrating creativity and innovative use of the platform.',
+    W / 2,
+    486 * s,
+    900 * s,
+  );
+
+  // 3. BOTTOM GRADIENT BAR (Blue -> Violet -> Magenta-Pink)
+  const botGrad = ctx.createLinearGradient(0, botY, W, botY);
+  botGrad.addColorStop(0.0, '#649dff');
+  botGrad.addColorStop(0.08, '#7b5eff');
+  botGrad.addColorStop(0.12, '#8729ff');
+  botGrad.addColorStop(0.18, '#9100ff');
+  botGrad.addColorStop(0.42, '#b600ff');
+  botGrad.addColorStop(0.75, '#ea2e98');
+  botGrad.addColorStop(1.0, '#ff0060');
+  ctx.fillStyle = botGrad;
+  ctx.fillRect(0, botY, W, botH);
+
+  // Right-aligned award date inside bottom bar
   ctx.textAlign = 'right';
-  ctx.fillText(`ID: ${certId}`, 1440, 968);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `600 ${Math.round(17.5 * s)}px "Inter", sans-serif`;
+  ctx.fillText(`The certificate is awarded on: ${issuedDate}`, W - 44 * s, botY + botH * 0.56);
 
   const safeSlug = name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'Student';
   const a = document.createElement('a');
-  a.download = `Sikkim-DCAIS-Certificate-${safeSlug}.png`;
+  a.download = `Adobe-Express-Certificate-${safeSlug}.png`;
   a.href = canvas.toDataURL('image/png');
   document.body.appendChild(a);
   a.click();
@@ -195,14 +365,13 @@ function openCertificatePreview({
   section,
   link1,
   studioCfg,
-  brandName,
 }) {
-  const today = new Date().toLocaleDateString('en-IN', {
+  const issuedDate = new Date().toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   });
-  const classText = [grade, section ? `Section ${section}` : ''].filter(Boolean).join(' • ');
+  const schoolLine = formatCertificateAffiliation(school, grade, section);
   const certId = submissionId || `SKM-DCAIS-${String(Date.now()).slice(-6)}`;
   let downloadRecorded = false;
 
@@ -219,46 +388,50 @@ function openCertificatePreview({
   };
 
   openModal({
-    title: 'DCAIS Certificate Ready',
+    title: studioCfg.certificateTitle || 'Certificate of Participation',
     badge: '🏆 Congratulations!',
     size: 'lg',
     className: 'modal-certificate',
     content: (modalApi) => h('div', { class: 'cert-preview-wrap' },
-      h('div', { class: 'cert-sheet' },
-        h('div', { class: 'cert-sheet-border' },
-          h('p', { class: 'cert-sheet-brand' }, ...withX(brandName)),
-          h('span', { class: 'cert-sheet-kicker' }, studioCfg.certificateKicker || 'DCAIS CERTIFICATE OF COMPLETION'),
-          h('p', { class: 'cert-sheet-present' }, 'This certificate is proudly presented to'),
-          h('h3', { class: 'cert-sheet-name' }, name),
-          h('p', { class: 'cert-sheet-school' }, [school, classText].filter(Boolean).join(' — ')),
-          h('p', { class: 'cert-sheet-body' },
-            studioCfg.certificateSummary
-            || 'For successfully completing all three creative activities on Adobe Express for Education.'),
-          h('div', { class: 'cert-sheet-badges' },
-            h('span', { class: 'cert-done-chip' }, '✓ Make a Comic Strip'),
-            h('span', { class: 'cert-done-chip' }, '✓ Generate an Image of Sikkim'),
-            h('span', { class: 'cert-done-chip' }, '✓ Animate a Character')),
-          h('div', { class: 'cert-sheet-footer' },
-            h('span', null, `Issued: ${today}`),
-            h('span', null, studioCfg.certificateTitle || studioCfg.titleAccent || 'DCAIS Certificate'),
-            h('span', null, `ID: ${certId}`)))),
+      h('div', { class: 'cert-exact' },
+        h('div', { class: 'cert-exact-top' },
+          createBannerDecorSvg(),
+          h('div', { class: 'cert-exact-brand' },
+            h('span', null, 'Adobe Express'),
+            h('span', null, 'for Education')),
+          h('div', { class: 'cert-exact-banner-titles' },
+            h('div', null, studioCfg.certificateKicker || 'Adobe Express for Education'),
+            h('div', null, studioCfg.certificateProgramSubtitle || 'Creative Activity'))),
+        h('div', { class: 'cert-exact-body' },
+          h('h3', { class: 'cert-exact-title' },
+            studioCfg.certificateTitle || 'Certificate of Participation'),
+          h('p', { class: 'cert-exact-intro' },
+            studioCfg.certificateIntroLine || 'This is presented to'),
+          h('p', { class: 'cert-exact-name' }, name),
+          h('div', { class: 'cert-exact-rule', 'aria-hidden': 'true' }),
+          h('p', { class: 'cert-exact-school' }, schoolLine),
+          h('p', { class: 'cert-exact-desc' },
+            studioCfg.certificateBodyLine1
+              || 'for actively participating in the Adobe Express for Education Creative Activity',
+            h('br'),
+            studioCfg.certificateBodyLine2
+              || 'and demonstrating creativity and innovative use of the platform.')),
+        h('div', { class: 'cert-exact-bottom' },
+          h('span', { class: 'cert-exact-date' }, `The certificate is awarded on: ${issuedDate}`))),
       h('div', { class: 'cert-preview-actions' },
         h('button', {
           type: 'button',
           class: 'btn btn-pill btn-get-certificate',
-          onClick: () => {
-            const ok = downloadCertificatePng({
+          onClick: async () => {
+            const ok = await downloadCertificatePng({
               name,
-              school,
-              classText,
-              issuedDate: today,
-              certId,
+              schoolLine,
+              issuedDate,
               studioCfg,
-              brandName,
             });
             if (ok) {
               recordDownload('PNG');
-              toast('DCAIS Certificate downloaded!', { type: 'success' });
+              toast('Certificate downloaded!', { type: 'success' });
             }
           },
         }, icon('trophy', { size: 16 }), 'Download Certificate (PNG)'),
@@ -299,7 +472,7 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
     ? studioCfg.allowedLinkPrefixes
     : DEFAULT_ADOBE_PREFIXES;
   const invalidLinkMsg = studioCfg.invalidLinkMessage
-    || 'Please paste a valid Adobe Express link starting with https://express.adobe.com/, https://new.express.adobe.com/, or https://go.adobe.com/.';
+    || `Other links are not allowed. Link must start with ${formatPrefixList(allowedPrefixes)}.`;
 
   const activities = Array.isArray(studioCfg.activities) ? studioCfg.activities : [];
 
@@ -490,6 +663,7 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
     for (const ref of submitRefs.values()) {
       ref.input.value = '';
       ref.input.classList.remove('is-invalid');
+      ref.syncFeedback('', 'neutral');
       ref.syncSubmitted(false);
     }
     try {
@@ -530,11 +704,15 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
       ref.input.classList.remove('is-invalid');
       const val = ref.input.value.trim();
       linksByIndex.push(val);
+      const check = validateAdobeExpressLink(val, allowedPrefixes);
       if (!val) {
+        ref.syncFeedback('Please paste your Adobe Express link above.', 'error');
         recordIssue(`Activity ${act.number} Adobe Express link`, ref.input);
-      } else if (!isValidAdobeExpressLink(val, allowedPrefixes)) {
+      } else if (!check.valid) {
+        ref.syncFeedback(check.message || invalidLinkMsg, 'error');
         recordIssue(`a valid Adobe Express link for Activity ${act.number}`, ref.input);
       } else {
+        ref.syncFeedback(check.message, 'valid');
         ref.syncSubmitted(true);
       }
     }
@@ -652,14 +830,18 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
         }, icon('play', { size: 13 }), act.tutorialButtonLabel)
         : null);
 
-    // Link submission box at the bottom of the card (always empty on load/reload)
+    // Link submission box at the bottom of the card (live verification on paste/input before Submit)
     const inputId = `activity-link-${act.id}`;
+    const feedbackId = `activity-link-feedback-${act.id}`;
+    const defaultHint = `Accepted links: ${formatPrefixList(allowedPrefixes)}`;
     let isSaved = false;
+
     const linkInput = h('input', {
       id: inputId,
       type: 'url',
       class: 'activity-link-input',
       placeholder: act.submitPlaceholder || 'https://new.express.adobe.com/...',
+      'aria-describedby': feedbackId,
       value: '',
       autocomplete: 'off',
     });
@@ -673,6 +855,24 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
     }, icon('link', { size: 15 }),
     h('span', null, 'Submit'));
 
+    const submitFeedback = h('p', {
+      id: feedbackId,
+      class: 'activity-submit-feedback',
+      role: 'status',
+      'aria-live': 'polite',
+    }, defaultHint);
+
+    let submitBox = null;
+
+    const syncFeedback = (msg = '', state = 'neutral') => {
+      submitFeedback.className = `activity-submit-feedback ${state !== 'neutral' ? `is-${state}` : ''}`.trim();
+      submitFeedback.textContent = msg || defaultHint;
+      if (submitBox) {
+        submitBox.classList.toggle('has-invalid-link', state === 'error');
+        submitBox.classList.toggle('has-valid-link', state === 'valid');
+      }
+    };
+
     const syncSubmitted = (saved) => {
       isSaved = Boolean(saved);
       submitBtn.classList.toggle('is-saved', isSaved);
@@ -683,17 +883,48 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
       submitStatus.hidden = !isSaved;
     };
 
+    const verifyCurrentValue = ({ fromPaste = false } = {}) => {
+      const trimmed = linkInput.value.trim();
+      if (trimmed !== linkInput.value) linkInput.value = trimmed;
+
+      if (!trimmed) {
+        linkInput.classList.remove('is-invalid');
+        if (isSaved) syncSubmitted(false);
+        syncFeedback('', 'neutral');
+        return { valid: false, reason: 'empty' };
+      }
+
+      const check = validateAdobeExpressLink(trimmed, allowedPrefixes);
+      if (!check.valid) {
+        linkInput.classList.add('is-invalid');
+        if (isSaved) syncSubmitted(false);
+        syncFeedback(check.message || invalidLinkMsg, 'error');
+        if (fromPaste) {
+          toast(`Activity ${act.number}: ${check.message || invalidLinkMsg}`, { type: 'error' });
+        }
+      } else {
+        linkInput.classList.remove('is-invalid');
+        syncFeedback(check.message, 'valid');
+      }
+      return check;
+    };
+
     const doSubmitLink = () => {
-      const val = linkInput.value.trim();
-      if (!isValidAdobeExpressLink(val, allowedPrefixes)) {
+      const check = verifyCurrentValue();
+      if (!check.valid) {
         linkInput.classList.add('is-invalid');
         syncSubmitted(false);
-        toast(invalidLinkMsg, { type: 'error' });
+        const msg = check.reason === 'empty'
+          ? `Please paste your Activity ${act.number} Adobe Express link first.`
+          : (check.message || invalidLinkMsg);
+        syncFeedback(msg, 'error');
+        toast(msg, { type: 'error' });
         linkInput.focus();
         return;
       }
       linkInput.classList.remove('is-invalid');
       syncSubmitted(true);
+      syncFeedback('✓ Valid Adobe Express link verified & saved', 'valid');
       certFeedback.hidden = true;
       trackEvent('activity_link_submit', { activity: act.id, section: 'student' });
       toast(`Activity ${act.number} link verified & saved!`, { type: 'success' });
@@ -706,14 +937,20 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
         doSubmitLink();
       }
     });
+    linkInput.addEventListener('paste', () => {
+      setTimeout(() => verifyCurrentValue({ fromPaste: true }), 0);
+    });
     linkInput.addEventListener('input', () => {
-      linkInput.classList.remove('is-invalid');
       if (isSaved) syncSubmitted(false);
+      verifyCurrentValue();
+    });
+    linkInput.addEventListener('blur', () => {
+      verifyCurrentValue();
     });
 
-    submitRefs.set(act.id, { input: linkInput, syncSubmitted });
+    submitRefs.set(act.id, { input: linkInput, syncSubmitted, syncFeedback });
 
-    const submitBox = h('div', { class: 'activity-submit-bar' },
+    submitBox = h('div', { class: 'activity-submit-bar' },
       h('div', { class: 'activity-submit-label-row' },
         h('label', { class: 'activity-submit-label', for: inputId },
           act.submitEmoji ? h('span', { class: 'activity-submit-emoji', 'aria-hidden': 'true' }, act.submitEmoji) : null,
@@ -722,7 +959,8 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
           ' ',
           h('span', { class: 'req-star' }, '*')),
         submitStatus),
-      h('div', { class: 'activity-submit-controls' }, linkInput, submitBtn));
+      h('div', { class: 'activity-submit-controls' }, linkInput, submitBtn),
+      submitFeedback);
 
     const certRow = isLast
       ? h('div', { class: 'cert-claim-wrap' },

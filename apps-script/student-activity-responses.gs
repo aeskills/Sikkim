@@ -35,9 +35,9 @@ var CONFIG = {
   // Allowed Adobe Express prefixes (must match your tenant config)
   VALIDATE_ADOBE_LINKS: true,
   ALLOWED_LINK_PREFIXES: [
-    'https://express.adobe.com/',
-    'https://new.express.adobe.com/',
     'https://go.adobe.com/',
+    'https://new.express.adobe.com/',
+    'https://express.adobe.com/',
   ],
   // Prevents accidental double-clicks within this window (seconds)
   DEDUPE_WINDOW_SECONDS: 90,
@@ -320,12 +320,15 @@ function parsePayload_(e) {
 
 function isValidAdobeUrl_(url) {
   var s = String(url || '').trim();
-  if (!s) return false;
+  if (!s || /\s/.test(s)) return false;
   var lower = s.toLowerCase();
   for (var i = 0; i < CONFIG.ALLOWED_LINK_PREFIXES.length; i++) {
     var prefix = String(CONFIG.ALLOWED_LINK_PREFIXES[i] || '').toLowerCase();
     if (prefix && lower.indexOf(prefix) === 0 && lower.length > prefix.length) {
-      return true;
+      var rest = lower.slice(prefix.length).replace(/\/+$/, '');
+      if (rest && rest !== '...' && rest !== '....') {
+        return true;
+      }
     }
   }
   return false;
