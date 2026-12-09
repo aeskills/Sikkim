@@ -291,3 +291,18 @@ No build step is needed — push the repository directly to GitHub.
    - `https://<org>.github.io/<repo>/?tenant=region-a#/student`
    - `https://<org>.github.io/<repo>/?tenant=region-b#/student`
 4. Both options support optional GA4 per tenant via `analytics.ga4MeasurementId`.
+
+### 8. Google Analytics 4 (GA4) Setup & Privacy
+GA4 is pre-wired for runtime injection (`js/config-loader.js` + `js/utils/analytics.js`) with zero hard-coded tracking tags:
+
+1. Open `config/tenants/<slug>.js` (for Sikkim: `config/tenants/sikkim.js`).
+2. Locate the `analytics` block at the bottom and set `ga4MeasurementId` to your GA4 Web Stream Measurement ID:
+   ```js
+   analytics: {
+     ga4MeasurementId: 'G-XXXXXXXXXX',
+   },
+   ```
+3. **Zero-tracking when empty:** If `ga4MeasurementId` is empty (`''`) or a placeholder (`G-XXXXXXXXXX`), `gtag.js` is not loaded and no analytics beacons are sent.
+4. **DebugView support:** Append `?ga_debug=1` to the URL (e.g. `https://aeskills.github.io/Sikkim/?ga_debug=1#/student`) to verify events live in GA4 **Admin → DebugView**.
+5. **Privacy safeguards:** `allow_google_signals` and `allow_ad_personalization_signals` are disabled. Tracked events never include student names, school names, roll numbers, passwords, or pasted Adobe Express URLs.
+6. **Tracked events:** `page_view`, `section_switch`, `hero_cta_click`, `adobe_login_click`, `youtube_click`, `youtube_subscribe_click`, `portal_card_click`, `portal_click`, `video_play`, `idea_copy`, `demo_enlarge`, `activity_cta_click`, `activity_link_invalid`, `activity_link_submit`, `certificate_claim`, `certificate_download`, `qr_enlarge`, `app_download_click`, and `credential_reveal`.

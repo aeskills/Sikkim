@@ -90,7 +90,11 @@ function isValidAdobeExpressLink(value, prefixes = DEFAULT_ADOBE_PREFIXES) {
   return validateAdobeExpressLink(value, prefixes).valid;
 }
 
-function openImageLightbox(src, title, caption) {
+function openImageLightbox(src, title, caption, analyticsMeta = {}) {
+  trackEvent('demo_enlarge', {
+    section: 'student',
+    ...analyticsMeta,
+  });
   openModal({
     title: title || 'Demo Creation',
     badge: '✨ Demo preview',
@@ -431,6 +435,7 @@ function openCertificatePreview({
             });
             if (ok) {
               recordDownload('PNG');
+              trackEvent('certificate_download', { format: 'png', section: 'student' });
               toast('Certificate downloaded!', { type: 'success' });
             }
           },
@@ -440,6 +445,7 @@ function openCertificatePreview({
           class: 'btn btn-secondary btn-pill',
           onClick: () => {
             recordDownload('PDF');
+            trackEvent('certificate_download', { format: 'pdf', section: 'student' });
             window.print();
           },
         }, 'Print / Save PDF'),
@@ -604,7 +610,11 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
           type: 'button',
           class: 'demo-collage-tile',
           'aria-label': `Enlarge ${item.alt || `demo image ${idx + 1}`}`,
-          onClick: () => openImageLightbox(item.src, item.alt || act.title, demo.caption),
+          onClick: () => openImageLightbox(item.src, item.alt || act.title, demo.caption, {
+            activity: act.id,
+            media_type: 'collage',
+            image_index: idx + 1,
+          }),
         },
         h('img', { src: item.src, alt: item.alt || `Demo ${idx + 1}`, loading: 'eager', decoding: 'sync' }),
         h('span', { class: 'demo-tile-zoom', 'aria-hidden': 'true' }, icon('zoom-in', { size: 14 })))));
@@ -621,7 +631,10 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
           type: 'button',
           class: 'demo-media-btn demo-video-preview-btn',
           'aria-label': `Preview ${act.title} demo video`,
-          onClick: () => openImageLightbox(demo.poster, `${act.title} — Demo Preview`, demo.caption),
+          onClick: () => openImageLightbox(demo.poster, `${act.title} — Demo Preview`, demo.caption, {
+            activity: act.id,
+            media_type: 'video_poster',
+          }),
         },
         h('img', { src: demo.poster, alt: `${act.title} demo preview`, class: 'demo-media-img', loading: 'eager', decoding: 'async' }),
         h('span', { class: 'demo-enlarge-chip' }, icon('zoom-in', { size: 13 }), 'Preview demo'));
@@ -631,7 +644,10 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
         type: 'button',
         class: 'demo-media-btn',
         'aria-label': `Enlarge ${act.title} demo creation`,
-        onClick: () => openImageLightbox(demo.src, `${act.title} — Demo Creation`, demo.caption),
+        onClick: () => openImageLightbox(demo.src, `${act.title} — Demo Creation`, demo.caption, {
+          activity: act.id,
+          media_type: 'image',
+        }),
       },
       h('img', { src: demo.src, alt: demo.alt || `${act.title} demo`, class: 'demo-media-img', loading: 'eager', decoding: 'sync' }),
       h('span', { class: 'demo-enlarge-chip' }, icon('zoom-in', { size: 13 }), 'Click to enlarge'));
@@ -707,9 +723,21 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
       const check = validateAdobeExpressLink(val, allowedPrefixes);
       if (!val) {
         ref.syncFeedback('Please paste your Adobe Express link above.', 'error');
+        trackEvent('activity_link_invalid', {
+          activity: act.id,
+          reason: 'empty',
+          trigger: 'get_certificate',
+          section: 'student',
+        });
         recordIssue(`Activity ${act.number} Adobe Express link`, ref.input);
       } else if (!check.valid) {
         ref.syncFeedback(check.message || invalidLinkMsg, 'error');
+        trackEvent('activity_link_invalid', {
+          activity: act.id,
+          reason: check.reason || 'invalid',
+          trigger: 'get_certificate',
+          section: 'student',
+        });
         recordIssue(`a valid Adobe Express link for Activity ${act.number}`, ref.input);
       } else {
         ref.syncFeedback(check.message, 'valid');
@@ -789,6 +817,12 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
             const ok = await copyText(payload);
             toast(ok ? 'Prompt copied!' : 'Could not copy', { type: ok ? 'success' : 'error' });
             if (ok) {
+              trackEvent('idea_copy', {
+                activity: act.id,
+                idea_index: i + 1,
+                idea_title: idea.title,
+                section: 'student',
+              });
               copyBtn.classList.add('is-copied');
               copyBtn.replaceChildren(icon('check', { size: 13 }), h('span', null, 'Copied'));
               setTimeout(() => {
@@ -900,6 +934,12 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
         if (isSaved) syncSubmitted(false);
         syncFeedback(check.message || invalidLinkMsg, 'error');
         if (fromPaste) {
+          trackEvent('activity_link_invalid', {
+            activity: act.id,
+            reason: check.reason || 'invalid',
+            trigger: 'paste',
+            section: 'student',
+          });
           toast(`Activity ${act.number}: ${check.message || invalidLinkMsg}`, { type: 'error' });
         }
       } else {
@@ -914,6 +954,12 @@ export function ActivityStudio(studioCfg, { standalone = true } = {}) {
       if (!check.valid) {
         linkInput.classList.add('is-invalid');
         syncSubmitted(false);
+        trackEvent('activity_link_invalid', {
+          activity: act.id,
+          reason: check.reason || 'invalid',
+          trigger: 'submit_button',
+          section: 'student',
+        });
         const msg = check.reason === 'empty'
           ? `Please paste your Activity ${act.number} Adobe Express link first.`
           : (check.message || invalidLinkMsg);

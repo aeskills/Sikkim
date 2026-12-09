@@ -482,4 +482,12 @@ export default {
     ...templateConfig.credentials,
     enabled: false,
   },
+
+  analytics: {
+    /**
+     * Google Analytics 4 Measurement ID (e.g. 'G-XXXXXXXXXX').
+     * Leave empty ('') until ready to enable GA4 tracking, then paste your ID and deploy.
+     */
+    ga4MeasurementId: 'G-C9EDK5HHY4',
+  },
 };

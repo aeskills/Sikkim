@@ -30,7 +30,20 @@ export function SectionSwitch({ className = '', current = 'student', onSelect } 
       href: `#/${sec}`,
       'data-section-link': sec,
       'aria-current': sec === current ? 'true' : null,
-      onClick: () => onSelect?.(sec),
+      onClick: (e) => {
+        const el = e.currentTarget;
+        const isAlreadyActive = el?.getAttribute('aria-current') === 'true';
+        const activeEl = el?.closest('.section-switch')?.querySelector('[data-section-link][aria-current="true"]');
+        const fromSection = activeEl?.dataset?.sectionLink || current;
+        if (!isAlreadyActive && fromSection !== sec) {
+          trackEvent('section_switch', {
+            from_section: fromSection,
+            to_section: sec,
+            location: className.includes('drawer') ? 'drawer' : 'header',
+          });
+        }
+        onSelect?.(sec);
+      },
     },
     icon(sec === 'student' ? 'users' : 'presentation', { size: 16 }),
     label);

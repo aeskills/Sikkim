@@ -12,6 +12,7 @@
 import { ACTIVE_TENANT } from '../config/active.js';
 import baseTemplate from '../config/tenants/_template.js';
 import { deepMerge } from './utils/dom.js';
+import { isValidMeasurementId, isAnalyticsDebugMode } from './utils/analytics.js';
 
 let activeConfig = null;
 let activeTenantSlug = 'sample';
@@ -222,10 +223,15 @@ function applyBrandAndMeta(cfg) {
   }
 }
 
-/** Inject GA4 gtag script at runtime ONLY when measurementId is set. */
+/** Inject GA4 gtag script at runtime ONLY when measurementId is set and valid. */
 function initRuntimeAnalytics(cfg) {
-  const id = String(cfg.analytics?.ga4MeasurementId || '').trim();
-  if (!id) return;
+  const rawId = String(cfg.analytics?.ga4MeasurementId || '').trim();
+  if (!rawId) return;
+  if (!isValidMeasurementId(rawId)) {
+    console.warn(`[analytics] Ignoring invalid or placeholder GA4 Measurement ID: "${rawId}"`);
+    return;
+  }
+  const id = rawId.toUpperCase();
   if (document.querySelector(`script[data-ga4-id="${id}"]`)) return;
 
   window.dataLayer = window.dataLayer || [];
@@ -235,11 +241,16 @@ function initRuntimeAnalytics(cfg) {
     };
   }
   window.gtag('js', new Date());
-  window.gtag('config', id, {
+  const configOpts = {
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-  });
+    transport_type: 'beacon',
+  };
+  if (isAnalyticsDebugMode()) {
+    configOpts.debug_mode = true;
+  }
+  window.gtag('config', id, configOpts);
 
   const script = document.createElement('script');
   script.async = true;
