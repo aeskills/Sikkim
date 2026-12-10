@@ -130,12 +130,14 @@ export function openModal({ title, badge, content, size = 'md', className = '', 
   pushLayer(overlay);
   openModals.add(api);
 
-  // Backdrop click (ignore drags started inside the dialog)
-  let downOnBackdrop = false;
-  overlay.addEventListener('mousedown', (e) => { downOnBackdrop = e.target === overlay; });
+  // Click/tap anywhere outside dialog box dismisses modal
+  let downInsideDialog = false;
+  overlay.addEventListener('pointerdown', (e) => {
+    downInsideDialog = dialog.contains(e.target);
+  });
   overlay.addEventListener('click', (e) => {
-    if (downOnBackdrop && e.target === overlay) close('backdrop');
-    downOnBackdrop = false;
+    if (!downInsideDialog && !dialog.contains(e.target)) close('backdrop');
+    downInsideDialog = false;
   });
   closeBtn.addEventListener('click', () => close('button'));
 

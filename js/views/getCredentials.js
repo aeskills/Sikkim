@@ -353,23 +353,14 @@ export default function renderGetCredentials({ config } = {}) {
       });
     });
 
-    const downloadTeacherBtn = h('button', {
-      type: 'button',
-      class: 'btn btn-primary btn-pill',
-      onClick: () => {
-        const filename = `${makeSafeFilenamePart(school.name)}_Teacher_${teacherRecord.num}_Credential.csv`;
-        triggerCsvDownload(filename, ['Teacher ID', 'Password'], [[teacherRecord.id, teacherRecord.pw]]);
-        trackEvent('teacher_credential_download', { school_id: school.id });
-        toast(`Downloaded credential for ${teacherRecord.name}!`, { type: 'success' });
-      },
-    }, icon('download', { size: 16 }), 'Download Credential (.csv)');
+    const loginUrl = cfg.brand.adobeExpressUrl || 'https://new.express.adobe.com/';
 
     openModal({
       badge: 'Teacher Credentials',
       title: `${teacherRecord.name} Login Details`,
       size: 'md',
       className: 'gc-teacher-modal',
-      content: (modalApi) => h('div', { class: 'credentials-modal-body' },
+      content: h('div', { class: 'credentials-modal-body' },
         h('div', { class: 'student-name-banner' },
           h('strong', null, teacherRecord.name),
           h('span', null, [school.name, school.district, regionLabel].filter(Boolean).join(' • '))),
@@ -392,20 +383,13 @@ export default function renderGetCredentials({ config } = {}) {
           h('span', null, 'For authorized school educators only. Keep your Teacher ID, password, and student downloads secure.')),
 
         h('div', { class: 'gc-modal-actions' },
-          downloadTeacherBtn,
-          cfg.brand.adobeExpressUrl
-            ? h('a', {
-              href: cfg.brand.adobeExpressUrl,
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              class: 'btn btn-secondary btn-pill',
-            }, t('action.signIn', 'Sign in to Adobe Express'), icon('external', { size: 16 }))
-            : null,
-          h('button', {
-            type: 'button',
-            class: 'btn btn-ghost btn-pill gc-modal-close-action',
-            onClick: () => modalApi.close('button'),
-          }, t('action.close', 'Close')))),
+          h('a', {
+            href: loginUrl,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            class: 'btn btn-primary btn-pill',
+            onClick: () => trackEvent('adobe_login_click', { location: 'get_credentials_teacher_modal', section: 'educator' }),
+          }, 'Login to Adobe Express', icon('external', { size: 16 })))),
     });
   }
 
