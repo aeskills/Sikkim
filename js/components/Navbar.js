@@ -83,6 +83,12 @@ export function Navbar() {
   showHeaderLogo ? logo('brand-logo', 36) : null,
   brandName(cfg.brand.appName));
 
+  brandLink.addEventListener('click', (e) => {
+    if (document.body.classList.contains('is-credentials-page')) {
+      e.preventDefault();
+    }
+  });
+
   const desktopNav = showDesktopLinks
     ? h('nav', { class: 'header-nav', 'aria-label': 'Section pages' })
     : null;
@@ -375,12 +381,27 @@ export function Navbar() {
   }
 
   function update({ path, section: nextSection }) {
+    const isDedicatedCreds = path === '/getCredentials';
+    document.body.classList.toggle('is-credentials-page', isDedicatedCreds);
+
     const resolvedSection = enabledSections.includes(nextSection) ? nextSection : enabledSections[0];
     if (resolvedSection !== section) {
       section = resolvedSection;
       buildSectionNav();
     }
-    document.body.dataset.section = section;
+    document.body.dataset.section = isDedicatedCreds ? 'credentials' : section;
+
+    if (isDedicatedCreds) {
+      brandLink.removeAttribute('href');
+      brandLink.setAttribute('aria-disabled', 'true');
+      brandLink.setAttribute('aria-label', cfg.brand.appName);
+      brandLink.tabIndex = -1;
+    } else {
+      brandLink.setAttribute('href', `#/${section}`);
+      brandLink.removeAttribute('aria-disabled');
+      brandLink.setAttribute('aria-label', `${cfg.brand.appName}, home`);
+      brandLink.removeAttribute('tabindex');
+    }
 
     setActiveRouteAttr(path);
     for (const a of document.querySelectorAll('[data-section-link]')) {

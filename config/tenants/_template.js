@@ -572,6 +572,43 @@ export default {
   },
 
   /* --------------------------------------------------------------------------
+   * 10b. DEDICATED TEACHER / ADMIN CREDENTIALS PORTAL (/getCredentials)
+   *     Standalone page (no navigation back) for school-wide student CSV dump
+   *     and single teacher ID/password lookup by Teacher Number.
+   * ----------------------------------------------------------------------- */
+  credentialsPortal: {
+    enabled: false,
+    route: '/getCredentials',
+    dataUrl: '',
+    regionLabel: 'Your Region',
+    pageTitle: 'Get Credentials',
+    studentSection: {
+      titlePrefix: 'Student ',
+      titleAccent: 'Credentials',
+      eyebrow: 'CHOOSE SCHOOL',
+      schoolLabel: 'Select School',
+      schoolPlaceholder: 'Choose a School...',
+      downloadLabel: 'Download Student Credentials',
+      helperText:
+        'Select a school to download the complete list of Student IDs and Passwords (2 fields only: Student ID & Password).',
+    },
+    dividerLabel: 'FOR EDUCATORS',
+    teacherSection: {
+      titlePrefix: 'Teacher ',
+      titleAccent: 'Credentials',
+      eyebrow: 'CHOOSE SCHOOL & TEACHER NUMBER',
+      schoolLabel: 'Select School',
+      schoolPlaceholder: 'Choose a School...',
+      numberLabel: 'Enter Teacher Number',
+      numberPrefix: 'Teacher',
+      numberPlaceholder: 'e.g. 1, 2, 3...',
+      buttonLabel: 'Get Credentials',
+      emptyRangeHint: 'Select a School first to see the available Teacher number range.',
+      rangeHintTemplate: 'Available Teacher numbers for this school: {min} – {max} ({count} teachers)',
+    },
+  },
+
+  /* --------------------------------------------------------------------------
    * 11. ANALYTICS (OPTIONAL)
    *     Leave ga4MeasurementId empty '' to disable analytics completely.
    *     When set (e.g. 'G-XXXXXXXXXX'), GA4 is injected at runtime with

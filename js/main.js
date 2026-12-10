@@ -60,12 +60,15 @@ async function initApp() {
     .addRoute('/educator/login', () => import('./views/educatorLogin.js'))
     .addRoute('/educator/cpd', () => import('./views/educatorCpd.js'))
     .addRoute('/educator/app', () => import('./views/appDownload.js'))
+    .addRoute('/getCredentials', () => import('./views/getCredentials.js'))
     .addRoute('*', () => import('./views/notFound.js'));
 
   router.start();
 
-  // Optional YouTube channel spotlight arrival ad (config-driven, shown on load & reload)
-  showYoutubeArrivalPromo();
+  // Optional YouTube channel spotlight arrival ad (disabled on dedicated /getCredentials route)
+  if (router.parseHash() !== '/getCredentials') {
+    showYoutubeArrivalPromo();
+  }
 }
 
 if (document.readyState === 'loading') {

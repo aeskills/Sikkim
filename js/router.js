@@ -74,6 +74,7 @@ export class Router {
     let pathPart = raw.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
     if (!pathPart.startsWith('/')) pathPart = `/${pathPart}`;
     if (pathPart === '/') return getFirstEnabledRoute();
+    if (pathPart.toLowerCase() === '/getcredentials') return '/getCredentials';
     return pathPart;
   }
 
@@ -140,6 +141,11 @@ export class Router {
       }
     }
 
+    if (path === '/getCredentials' && cfg.credentialsPortal?.enabled !== true) {
+      this.navigate('/404', { replace: true });
+      return;
+    }
+
     closeAllModals();
 
     const scrollerMap = isScroller ? SCROLLER_ANCHORS[path] : null;
@@ -155,7 +161,9 @@ export class Router {
     }
     if (!loader) return;
 
-    const section = renderPath.startsWith('/educator') ? 'educator' : 'student';
+    const section = renderPath === '/getCredentials'
+      ? 'credentials'
+      : (renderPath.startsWith('/educator') ? 'educator' : 'student');
     const pageTitle = getPageTitleForRoute(matchedPath, cfg);
     document.title = `${pageTitle} | ${cfg.brand.appName}`;
 

@@ -483,6 +483,24 @@ export default {
     enabled: false,
   },
 
+  credentialsPortal: {
+    ...templateConfig.credentialsPortal,
+    enabled: true,
+    route: '/getCredentials',
+    dataUrl: 'data/tenants/sikkim/credentials.json',
+    regionLabel: 'Sikkim',
+    pageTitle: 'Get Credentials',
+    studentSection: {
+      ...templateConfig.credentialsPortal.studentSection,
+      helperText:
+        'Select a Sikkim school to download all student IDs and passwords together (2 fields only: Student ID & Password).',
+    },
+    dividerLabel: 'FOR EDUCATORS',
+    teacherSection: {
+      ...templateConfig.credentialsPortal.teacherSection,
+    },
+  },
+
   analytics: {
     /**
      * Google Analytics 4 Measurement ID (e.g. 'G-XXXXXXXXXX').

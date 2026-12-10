@@ -387,6 +387,7 @@ export function isRouteEnabled(path, cfg = activeConfig) {
 
 /** Resolve human page title for document.title (`<Page> | <brand.appName>`). */
 export function getPageTitleForRoute(path, cfg = activeConfig) {
+  if (path === '/getCredentials') return cfg.credentialsPortal?.pageTitle || 'Get Credentials';
   if (path === '/student') return `${cfg.sections.student.label || 'Student'} Home`;
   if (path === '/educator') return `${cfg.sections.educator.label || 'Educator'} Home`;
   for (const sec of ['student', 'educator']) {

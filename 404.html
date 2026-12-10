@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting… | Sikkim X Adobe Express for Education</title>
+  <script>
+    (function () {
+      var rawPath = (window.location.pathname || '/').replace(/\/+$/, '');
+      if (/\/getcredentials$/i.test(rawPath)) {
+        var base = rawPath.replace(/\/getcredentials$/i, '') || '/';
+        if (!base.endsWith('/')) base += '/';
+        window.location.replace(base + (window.location.search || '') + '#/getCredentials');
+      } else {
+        var repoMatch = rawPath.match(/^(\/Sikkim)(?:\/.*)?$/i);
+        var root = repoMatch ? repoMatch[1] + '/' : '/';
+        window.location.replace(root + (window.location.search || '') + '#/404');
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>
