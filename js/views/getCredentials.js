@@ -74,40 +74,21 @@ function buildSectionHeading(prefix, accent, id) {
     h('div', { class: 'gc-title-underline', 'aria-hidden': 'true' }));
 }
 
-export default async function renderGetCredentials({ config } = {}) {
+export default function renderGetCredentials({ config } = {}) {
   const cfg = config || getActiveConfig();
   const portalCfg = cfg.credentialsPortal || {};
   const studentCfg = portalCfg.studentSection || {};
   const teacherCfg = portalCfg.teacherSection || {};
   const regionLabel = portalCfg.regionLabel || cfg.brand.regionName || 'Sikkim';
+  let destroyed = false;
 
   const container = h('div', { class: 'gc-page' },
+    h('h1', { class: 'visually-hidden' }, `${cfg.brand.appName} — Get Credentials`),
     h('div', { class: 'gc-loading-card' },
       Skeleton({ variant: 'card', count: 2, label: 'Loading credentials directory...' })));
 
-  let dataset;
-  try {
-    dataset = await loadCredentialsDataset(portalCfg.dataUrl);
-  } catch (err) {
-    console.error('[getCredentials] Failed to load dataset:', err);
-    const retryBtn = h('button', {
-      type: 'button',
-      class: 'btn btn-primary btn-pill',
-      onClick: () => window.location.reload(),
-    }, icon('rotate-ccw', { size: 16 }), 'Reload Page');
-
-    container.replaceChildren(
-      h('div', { class: 'gc-error-card', role: 'alert' },
-        icon('alert-circle', { size: 28, cls: 'gc-error-icon' }),
-        h('h1', { class: 'gc-error-title' }, 'Unable to load credentials'),
-        h('p', { class: 'gc-error-text' },
-          'Please check your internet connection and reload this page to access school credentials.'),
-        retryBtn),
-    );
-    return container;
-  }
-
-  const schools = Array.isArray(dataset?.schools) ? dataset.schools : [];
+  function renderDataset(dataset) {
+    const schools = Array.isArray(dataset?.schools) ? dataset.schools : [];
 
   /* ==========================================================================
    * SECTION 1: STUDENT CREDENTIALS (School Selection -> Full School 2-Field CSV)
@@ -207,7 +188,6 @@ export default async function renderGetCredentials({ config } = {}) {
     class: 'gc-section',
     'aria-labelledby': 'gc-student-heading',
   },
-  h('h1', { class: 'visually-hidden' }, `${cfg.brand.appName} — Get Credentials`),
   buildSectionHeading(
     studentCfg.titlePrefix || 'Student ',
     studentCfg.titleAccent || 'Credentials',
@@ -532,6 +512,39 @@ export default async function renderGetCredentials({ config } = {}) {
       teacherRangeHint,
       teacherErrorBox)));
 
-  container.replaceChildren(studentCard, sectionDivider, teacherCard);
-  return container;
+  container.replaceChildren(
+    h('h1', { class: 'visually-hidden' }, `${cfg.brand.appName} — Get Credentials`),
+    studentCard,
+    sectionDivider,
+    teacherCard,
+  );
+  }
+
+  loadCredentialsDataset(portalCfg.dataUrl)
+    .then((dataset) => {
+      if (!destroyed) renderDataset(dataset);
+    })
+    .catch((err) => {
+      if (destroyed) return;
+      console.error('[getCredentials] Failed to load dataset:', err);
+      const retryBtn = h('button', {
+        type: 'button',
+        class: 'btn btn-primary btn-pill',
+        onClick: () => window.location.reload(),
+      }, icon('rotate-ccw', { size: 16 }), 'Reload Page');
+
+      container.replaceChildren(
+        h('div', { class: 'gc-error-card', role: 'alert' },
+          icon('alert-circle', { size: 28, cls: 'gc-error-icon' }),
+          h('h1', { class: 'gc-error-title' }, 'Unable to load credentials'),
+          h('p', { class: 'gc-error-text' },
+            'Please check your internet connection and reload this page to access school credentials.'),
+          retryBtn),
+      );
+    });
+
+  return {
+    el: container,
+    cleanup: () => { destroyed = true; },
+  };
 }

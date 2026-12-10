@@ -7,7 +7,7 @@
  * ============================================================================
  */
 
-const CACHE_NAME = 'edu-portal-shell-v1.5.0';
+const CACHE_NAME = 'edu-portal-shell-v1.5.1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -99,29 +99,18 @@ self.addEventListener('fetch', (event) => {
   if (!url.startsWith(self.location.origin)) return;
 
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) {
-        fetch(req)
-          .then((networkRes) => {
-            if (networkRes && networkRes.status === 200) {
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, networkRes));
-            }
-          })
-          .catch(() => {});
-        return cached;
-      }
-
-      return fetch(req).then((networkRes) => {
+    fetch(req)
+      .then((networkRes) => {
         if (
           networkRes &&
           networkRes.status === 200 &&
-          (url.includes('/css/') || url.includes('/js/') || url.includes('/config/') || url.includes('/assets/'))
+          (url.includes('/css/') || url.includes('/js/') || url.includes('/config/') || url.includes('/assets/') || req.mode === 'navigate')
         ) {
           const clone = networkRes.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }
         return networkRes;
-      });
-    }),
+      })
+      .catch(() => caches.match(req)),
   );
 });
